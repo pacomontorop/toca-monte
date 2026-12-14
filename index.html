@@ -1,5 +1,5 @@
 <title>Toca Monte prototipo</title>
-<meta name="claude:search" content="Web y prototipo de Toca Monte, un marketplace de madera local certificada PEFC. Explica el servicio, para quién es y su impacto, e incluye una plataforma navegable donde un asistente con IA reparte cada pedido entre talleres, aserraderos y montes de toda España sobre un mapa y genera la ficha QR del monte. Parecida a la web de una startup con su producto en vivo.">
+<meta name="claude:search" content="Web y prototipo de Toca Monte, un marketplace de madera local certificada PEFC. Explica el servicio, para quién es y su impacto, e incluye una plataforma navegable con un mapa explorable de la red y un asistente con IA que convierte problemas en soluciones de madera y reparte cada pedido entre talleres, aserraderos y montes de toda España sobre un mapa y genera la ficha QR del monte. Parecida a la web de una startup con su producto en vivo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -109,12 +109,56 @@ textarea{flex:1;resize:none;height:64px;font:16px 'DM Sans',sans-serif;padding:8
 .note{font-size:13px;color:var(--soft);margin-top:12px}
 @keyframes flow{to{stroke-dashoffset:-40}}
 .route{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:8 7;animation:flow 1.2s linear infinite}
+/* solutions */
+.solg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.solc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.solc:hover{border-color:var(--amber);transform:translateY(-2px)}
+.solc b{font:600 20px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.solc span{color:var(--soft);font-size:14px}
+.solc em{font-style:normal;font-size:13px;color:var(--amberink);font-weight:700}
+.solc svg{width:44px;height:44px}
+/* app v2 */
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:13px;font:700 15px 'DM Sans',sans-serif;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--amber)}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.pane[hidden]{display:none!important}
+section[id]{scroll-margin-top:72px}
+.small{font-size:12px;color:var(--soft);font-weight:400}
+.filt{padding:12px 16px;overflow-y:auto;flex:1}
+.filt label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:15px;cursor:pointer}
+.filt label i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.filt input[type=checkbox]{width:18px;height:18px;accent-color:#E3A548}
+.filt select,.filt input[type=search]{width:100%;font:16px 'DM Sans',sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.flist{margin-top:10px;display:flex;flex-direction:column}
+.flist button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:9px 2px;color:var(--ink);font:14px 'DM Sans',sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.flist button:hover{color:var(--amberink)}
+.flist i{width:9px;height:9px;border-radius:50%;flex:none}
+.zoom{display:flex;gap:4px}
+.zoom button{min-width:34px;height:32px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;font:700 15px 'DM Sans',sans-serif;padding:0 8px}
+.mapwrap{touch-action:none;cursor:grab}
+.mapwrap.drag{cursor:grabbing}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:4px 8px;border-radius:6px;pointer-events:none}
+.mk{cursor:pointer}
+.mk.dim{opacity:.18}
+.sel{fill:none;stroke:var(--amber);stroke-width:3}
+.track{display:flex;gap:0;margin:14px 0 6px}
+.track div{flex:1;text-align:center;font-size:12px;color:var(--soft);position:relative;padding-top:18px}
+.track div::before{content:"";position:absolute;top:4px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--line)}
+.track div::after{content:"";position:absolute;top:9px;left:calc(50% + 8px);right:calc(-50% + 8px);height:2px;background:var(--line)}
+.track div:last-child::after{display:none}
+.track div.on{color:var(--ink);font-weight:700}
+.track div.on::before{background:var(--amber)}
+.track div.on::after{background:var(--amber)}
+.act{width:100%;margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 /* impact + team */
 .imp{background:var(--panel)}
 .imp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .ibig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .ibig div{border-top:3px solid var(--amber);padding-top:12px}
-.ibig b{font:700 clamp(30px,7vw,48px)/1 Oswald,sans-serif;display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ibig b{font:700 48px/1 Oswald,sans-serif;display:block;font-variant-numeric:tabular-nums}
 .ibig span{color:var(--soft);font-size:14px}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .team div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}
@@ -124,14 +168,14 @@ footer{background:var(--forest);color:#B9D3C2;font-size:14px}
 footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer b{color:var(--cream)}
 @media (prefers-reduced-motion:reduce){.route{animation:none}html{scroll-behavior:auto}}
-@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}.mapp{grid-column:1/-1;order:-1}#log{max-height:420px}#order{max-height:620px}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}.mapp{grid-column:1/-1;order:-1}#log{max-height:420px}#order{max-height:620px}.filt{max-height:480px}.seg,.solg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);padding-block:40px}.card{justify-self:start}.prob .in,.steps,.team,.imp .in{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}}
-@media(max-width:640px){.app{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:minmax(0,1fr)}.mapwrap{min-height:280px}}
+@media(max-width:640px){.app{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:minmax(0,1fr)}.solg{grid-template-columns:repeat(2,minmax(0,1fr))}.mapwrap{min-height:320px}}
 </style>
 
 <nav><div class="in">
   <a class="logo" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#E3A548"/><circle cx="14" cy="14" r="9" fill="none" stroke="#0F1F1A" stroke-width="1.6"/><circle cx="14" cy="14" r="5" fill="none" stroke="#0F1F1A" stroke-width="1.6"/><circle cx="14" cy="14" r="1.6" fill="#0F1F1A"/></svg>Toca Monte</a>
-  <div class="links"><a href="#como">Cómo funciona</a><a href="#para">Para quién</a><a href="#plataforma">Plataforma</a><a href="#impacto">Impacto</a><a href="#equipo">Equipo</a></div>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#soluciones">Soluciones</a><a href="#para">Para quién</a><a href="#plataforma">Plataforma</a><a href="#impacto">Impacto</a><a href="#equipo">Equipo</a></div>
   <a class="btn p" href="#plataforma">Probar la plataforma</a>
 </div></nav>
 
@@ -168,6 +212,12 @@ footer b{color:var(--cream)}
   </div>
 </div></section>
 
+<section class="band sol" id="soluciones"><div class="in">
+  <h2>Cuéntanos el problema. Te damos la solución en madera.</h2>
+  <p class="lead">No hace falta saber qué pedir. Elige una situación o descríbela con tus palabras y el asistente te propone la pieza, el taller y el monte.</p>
+  <div class="solg" id="solg"></div>
+</div></section>
+
 <section class="who band" id="para"><div class="in">
   <h2>Para quién</h2>
   <p class="lead">Empezamos por quien ya compra madera a medida y necesita demostrar de dónde viene.</p>
@@ -181,28 +231,43 @@ footer b{color:var(--cream)}
 
 <section class="band" id="plataforma"><div class="in">
   <div class="app-head">
-    <div><h2>La plataforma</h2><p class="lead">Pide algo y mira cómo el asistente reparte el pedido por la red. Datos de ejemplo.</p></div>
+    <div><h2>La plataforma</h2><p class="lead">Pregunta al asistente o explora la red en el mapa. Todo es interactivo; los datos son de ejemplo.</p></div>
     <div class="stats" id="stats"></div>
   </div>
   <div class="app">
-    <section class="panel">
-      <div class="ph">Asistente de pedidos <small id="mode">conectando…</small></div>
-      <div id="log"><div class="msg bot">Hola. Dime qué necesitas, para quién y dónde. Busco talleres certificados cerca, el aserradero y el monte PEFC más próximos, te reparto el pedido y te preparo la ficha del monte.</div></div>
-      <div class="chips" id="chips"></div>
-      <form id="f"><textarea id="q" aria-label="Tu pedido" placeholder="Ej.: El ayuntamiento de Ávila quiere 10 bancos de pino para un parque"></textarea><button class="go" id="send">Enviar</button></form>
+    <section class="panel left">
+      <div class="tabs" role="tablist"><button role="tab" id="tabA" aria-selected="true">Asistente</button><button role="tab" id="tabE" aria-selected="false">Explorar la red</button></div>
+      <div id="paneA" class="pane">
+        <div id="log"><div class="msg bot">Hola. Cuéntame qué necesitas o qué problema quieres resolver, y dónde. Te propongo la solución en madera, la reparto entre talleres certificados cercanos y te preparo la ficha del monte. <span class="small" id="mode">conectando…</span></div></div>
+        <div class="chips" id="chips"></div>
+        <form id="f"><textarea id="q" aria-label="Tu pedido o problema" placeholder="Ej.: Necesito dar sombra a la plaza del pueblo en Ávila"></textarea><button class="go" id="send">Enviar</button></form>
+      </div>
+      <div id="paneE" class="pane" hidden>
+        <div class="filt">
+          <div class="k">Qué ver en el mapa</div>
+          <label><input type="checkbox" id="lyM" checked> <i style="background:var(--sage)"></i>Montes PEFC</label>
+          <label><input type="checkbox" id="lyA" checked> <i style="background:var(--wood)"></i>Aserraderos</label>
+          <label><input type="checkbox" id="lyT" checked> <i style="background:var(--ink)"></i>Talleres</label>
+          <label><input type="checkbox" id="lyC" checked> <i style="background:var(--amber)"></i>Clientes</label>
+          <div class="k">Talleres que hacen</div>
+          <select id="prod"><option value="">Todo</option></select>
+          <div class="k">Buscar</div>
+          <input id="find" type="search" placeholder="Ciudad, taller o especie">
+          <div id="flist" class="flist"></div>
+        </div>
+      </div>
     </section>
     <section class="panel mapp">
-      <div class="ph"><span>Red Toca Monte</span>
-        <div class="legend"><span><i style="background:var(--sage)"></i>Montes PEFC</span><span><i style="background:var(--wood)"></i>Aserraderos</span><span><i style="background:var(--ink)"></i>Talleres</span><span><i style="background:var(--amber)"></i>Clientes</span></div>
+      <div class="ph"><span>Red Toca Monte <span class="small" id="netc"></span></span>
+        <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zre">España</button></div>
       </div>
-      <div class="mapwrap" id="mw"><svg id="map" viewBox="0 0 1000 746" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de España con montes, aserraderos, talleres y clientes de ejemplo"></svg><div class="tip" id="tip" hidden></div></div>
+      <div class="mapwrap" id="mw"><svg id="map" viewBox="0 0 1000 746" aria-label="Mapa de España con montes, aserraderos, talleres y clientes de ejemplo"></svg><div class="tip" id="tip" hidden></div><div class="hint">Toca un punto para ver su ficha · arrastra para moverte</div></div>
     </section>
     <section class="panel">
-      <div class="ph">Pedido <span id="oid" style="font-weight:400;color:var(--soft);font-size:13px"></span></div>
-      <div id="order"><p class="empty">Aquí aparecerá el pedido repartido.</p></div>
+      <div class="ph"><span id="rtitle">Pedido</span> <span id="oid" style="font-weight:400;color:var(--soft);font-size:13px"></span></div>
+      <div id="order"><p class="empty">Aquí aparece el pedido o la ficha del punto que toques en el mapa.</p></div>
     </section>
-  </div>
-</div></section>
+  </div></section>
 
 <section class="imp band" id="impacto"><div class="in">
   <div><h2>Impacto de cada pedido</h2><p class="lead">Cada pedido mide lo que importa al reto: madera local, carbono guardado y gente que conoce su monte. Estas cifras suman los pedidos que hagas en la plataforma.</p></div>
@@ -235,90 +300,137 @@ footer b{color:var(--cream)}
 const SPAIN="M908,368L899,373L900,377L906,374L907,374L906,379L901,379L903,384L911,389L918,383L926,387L925,390L927,390L925,391L924,398L921,398L922,403L914,411L909,423L898,432L896,432L894,428L892,427L892,425L890,423L887,424L878,423L873,413L875,409L869,404L860,408L859,414L854,407L851,408L851,407L849,408L849,406L846,404L847,400L854,396L859,391L863,390L866,386L869,385L869,383L871,383L877,377L882,377L889,371L892,372L895,370L897,371L901,370L905,367L908,368ZM971,357L971,358L972,360L974,358L973,361L974,360L974,357L975,357L977,358L976,361L978,361L978,363L979,364L984,364L982,367L986,375L988,375L986,376L986,375L985,374L983,373L986,376L985,381L961,369L951,371L953,363L949,362L952,359L957,358L959,359L960,358L963,359L965,358L967,358L967,358L968,359L971,357ZM786,448L793,448L793,449L794,449L792,451L794,454L788,459L788,462L786,462L784,465L783,465L783,466L780,466L779,469L779,473L777,473L775,469L773,470L772,469L771,470L771,468L769,468L768,470L768,470L766,469L765,466L767,463L765,461L766,459L772,459L771,454L776,450L776,451L777,451L780,448L781,449L783,447L785,447L785,447L785,447L786,448ZM781,479L785,486L792,488L782,486L778,490L777,483L781,479ZM130,11L125,36L120,46L114,47L115,52L111,57L114,85L112,93L104,100L83,99L83,103L78,107L67,106L50,118L47,113L47,118L46,119L46,121L43,117L40,121L41,122L37,124L33,129L34,126L33,124L29,123L29,123L29,123L30,123L30,123L30,121L31,121L33,118L33,112L36,108L39,107L41,104L43,104L45,100L42,100L38,105L38,103L34,104L34,103L31,104L30,108L27,107L26,103L26,103L25,103L28,101L28,99L26,98L25,96L25,96L27,93L23,89L16,95L14,91L17,84L14,79L17,79L18,77L17,75L20,76L20,73L24,74L24,70L22,73L20,69L21,70L25,66L29,67L31,67L35,62L36,64L37,63L40,63L39,59L37,59L36,58L37,58L39,57L41,58L42,56L42,56L42,55L42,54L45,55L47,54L47,52L51,56L54,56L55,56L56,57L69,54L71,53L72,50L78,49L79,48L82,52L85,46L92,53L91,48L95,45L89,45L87,43L85,42L89,40L93,41L96,36L83,41L86,34L84,31L89,32L93,28L94,26L96,27L100,22L103,23L102,22L102,20L102,20L102,19L103,19L103,18L107,18L111,15L113,15L113,14L114,12L117,12L116,15L118,18L116,16L114,21L118,22L117,18L120,19L119,18L121,16L127,14L130,11ZM803,131L817,135L823,145L840,136L859,146L869,145L869,140L881,134L895,133L899,137L905,137L904,137L905,138L904,139L905,140L904,141L905,141L905,141L904,142L904,144L907,146L909,144L910,145L911,146L912,145L916,147L913,149L913,150L914,151L914,151L913,150L912,155L904,153L901,158L902,165L905,167L905,167L908,171L907,173L907,176L910,182L908,183L908,183L909,183L909,184L908,185L907,187L906,188L906,188L905,190L902,192L900,192L897,197L896,197L896,197L896,198L896,198L895,198L895,199L894,198L891,200L888,203L888,204L886,204L885,205L882,205L880,206L878,208L877,210L877,202L861,203L855,197L847,195L845,188L856,185L852,180L857,177L856,171L851,171L848,166L842,168L841,164L830,167L822,163L819,159L826,161L823,155L826,150L810,149L811,143L802,136L803,131ZM-314,1412L-310,1416L-309,1431L-316,1459L-337,1467L-345,1478L-358,1477L-357,1472L-348,1472L-337,1463L-336,1452L-333,1448L-324,1427L-324,1425L-322,1419L-323,1417L-314,1412ZM-423,1466L-418,1489L-423,1500L-436,1507L-449,1498L-452,1485L-452,1481L-444,1475L-444,1467L-426,1471L-425,1471L-424,1470L-423,1466ZM-285,1369L-280,1372L-285,1390L-303,1398L-306,1404L-313,1403L-308,1386L-304,1382L-300,1382L-297,1378L-289,1378L-287,1376L-285,1369ZM94,97L109,98L109,105L117,111L112,123L106,127L95,124L81,132L88,154L96,154L93,158L96,161L83,169L62,173L45,190L45,177L44,175L44,174L44,172L43,171L43,169L43,167L46,165L48,166L49,164L46,163L48,163L49,160L50,159L51,158L52,157L52,156L56,155L60,151L64,150L63,145L62,145L58,151L55,150L51,154L49,153L46,153L45,154L45,153L45,153L46,152L46,148L48,151L49,151L49,148L47,146L51,147L53,145L61,137L58,138L57,136L57,137L54,139L54,140L53,140L53,140L52,140L52,141L49,140L47,141L44,138L45,137L44,135L40,135L40,132L44,132L44,132L43,131L44,131L44,131L45,130L45,135L49,135L50,130L48,129L49,128L48,129L48,127L47,125L49,125L48,124L52,122L51,120L55,115L56,111L68,106L76,108L83,103L83,99L87,102L94,97ZM-478,1429L-473,1429L-473,1430L-473,1431L-473,1431L-473,1432L-473,1433L-481,1437L-490,1447L-490,1454L-495,1464L-495,1469L-503,1480L-507,1480L-510,1482L-514,1482L-517,1474L-520,1472L-522,1466L-524,1463L-524,1458L-530,1451L-530,1449L-524,1446L-522,1447L-518,1448L-512,1445L-507,1446L-504,1444L-502,1444L-501,1444L-497,1440L-495,1437L-494,1433L-488,1431L-488,1429L-480,1430L-478,1429ZM-601,1403L-597,1405L-594,1404L-594,1404L-593,1404L-592,1404L-591,1404L-587,1413L-591,1419L-590,1429L-596,1440L-598,1438L-599,1432L-602,1427L-608,1412L-608,1409L-605,1405L-603,1404L-603,1404L-603,1404L-602,1404L-601,1403ZM-554,1462L-553,1464L-550,1464L-550,1464L-549,1466L-544,1468L-543,1471L-543,1474L-548,1479L-555,1480L-561,1473L-560,1470L-560,1468L-560,1468L-560,1467L-559,1464L-557,1463L-556,1463L-555,1462L-555,1462L-555,1462L-555,1463L-554,1462ZM-602,1497L-600,1497L-599,1500L-599,1501L-604,1509L-606,1516L-619,1509L-618,1505L-617,1505L-617,1504L-617,1504L-617,1504L-617,1504L-613,1506L-610,1505L-606,1501L-607,1499L-602,1497ZM364,618L370,624L373,642L405,657L409,662L409,668L363,670L347,689L326,690L309,698L304,708L299,706L291,687L278,689L298,674L301,664L297,660L300,656L312,658L315,652L311,643L328,633L326,627L330,629L334,625L336,629L342,625L341,619L349,620L352,624L364,618ZM515,562L538,562L535,578L537,586L547,601L562,608L559,610L558,612L557,615L553,619L552,620L552,621L552,621L550,622L546,637L543,645L543,649L536,653L536,658L531,661L531,664L527,668L523,670L510,658L496,661L491,669L486,673L475,672L470,667L455,667L454,663L462,658L459,651L466,645L462,633L468,634L475,617L489,624L490,607L503,596L510,595L508,584L514,584L515,562ZM596,481L605,489L607,497L606,504L600,509L601,518L609,524L605,537L606,543L625,567L617,577L627,584L624,571L625,571L626,580L628,584L629,584L628,585L626,587L613,592L608,587L608,589L606,590L605,589L602,589L599,590L599,594L592,590L584,591L574,598L572,604L570,603L562,609L554,602L549,603L535,581L538,562L523,561L511,548L512,544L532,522L542,522L554,515L559,521L567,520L573,515L572,501L577,487L596,481ZM573,418L575,423L595,428L588,452L597,463L610,462L613,473L610,478L613,485L605,489L594,480L583,487L580,485L572,500L573,515L567,520L559,521L558,516L552,515L542,522L531,522L521,531L511,548L497,543L504,533L501,513L495,512L493,503L481,500L481,492L488,490L490,482L483,477L481,468L473,463L478,455L476,444L484,432L483,427L499,425L509,435L513,430L515,436L524,431L532,432L529,423L534,424L536,430L552,431L573,418ZM320,255L331,262L341,256L342,265L352,274L353,286L358,286L362,294L363,305L381,299L381,306L372,305L370,325L363,326L360,334L354,332L352,343L346,345L343,337L335,338L325,352L320,353L319,349L307,356L297,353L297,339L284,345L269,336L276,321L281,319L284,324L288,320L291,311L284,313L285,309L294,306L294,301L310,288L315,271L311,262L320,255ZM462,64L468,68L466,75L472,80L490,82L488,77L497,76L498,80L493,83L494,87L510,89L518,95L517,107L513,110L515,116L506,115L500,120L503,124L507,121L506,132L499,129L498,132L489,132L485,129L487,122L483,119L477,125L477,120L471,112L461,106L454,107L456,94L450,100L444,96L448,89L458,93L466,90L461,86L467,84L462,80L458,84L452,82L454,81L453,70L462,69L462,64ZM344,416L342,426L338,427L347,442L335,438L330,448L333,453L324,451L327,461L333,463L332,468L328,467L322,481L308,483L308,489L281,510L284,531L272,542L269,542L269,538L273,535L269,532L259,535L253,551L237,556L220,545L216,549L208,548L206,541L192,540L193,533L183,530L172,534L159,511L155,510L161,492L160,482L176,470L175,466L182,455L179,448L168,447L169,441L161,437L168,423L173,421L171,425L175,426L178,421L175,416L193,421L197,427L193,435L195,439L211,442L227,440L228,446L240,454L249,445L249,452L264,443L272,449L278,448L280,443L278,439L282,437L292,442L297,426L304,429L313,426L313,421L331,423L344,416ZM113,124L113,130L124,131L122,134L134,141L157,137L163,141L164,147L173,130L184,129L191,131L190,139L198,144L198,147L194,157L187,157L176,170L181,175L178,182L166,179L166,185L162,190L148,195L146,190L135,193L137,188L128,186L116,191L114,184L106,193L95,194L92,185L101,173L94,170L96,154L88,154L81,132L95,124L113,124ZM798,151L826,150L823,155L826,161L819,159L822,163L830,167L841,164L842,168L848,166L851,171L856,171L857,177L852,180L856,185L845,188L847,195L855,197L861,203L877,202L877,210L861,216L840,228L830,243L796,252L791,246L795,243L792,243L788,234L784,235L785,226L778,223L782,217L776,213L782,211L777,205L780,202L780,196L788,200L792,198L795,190L791,188L797,184L796,179L801,179L796,177L800,174L798,173L803,161L799,158L798,151ZM446,66L454,68L451,73L455,75L454,81L452,82L466,90L458,93L448,89L444,96L450,100L456,94L454,107L461,106L474,118L458,117L460,122L455,127L459,128L458,132L461,136L460,143L457,138L460,144L456,144L458,154L455,159L462,169L469,169L470,175L463,188L457,188L452,196L444,188L445,199L439,202L431,215L426,213L423,218L417,218L411,228L410,220L405,226L390,213L391,206L387,202L390,197L387,189L394,186L401,178L391,181L394,172L387,174L385,169L389,168L378,165L373,141L369,141L370,134L376,135L371,125L374,120L372,113L406,103L405,96L398,94L404,90L398,93L394,89L404,76L410,76L418,67L433,72L446,66ZM477,104L496,106L492,112L498,113L499,117L481,115L474,108L477,104ZM234,318L245,327L242,330L254,337L264,331L265,337L272,336L282,345L297,339L297,353L292,375L301,376L299,386L310,382L312,390L307,401L325,420L313,421L313,426L304,429L297,426L292,442L282,437L278,439L280,443L278,448L272,449L264,443L249,452L249,445L240,454L228,446L227,440L211,442L195,439L193,435L197,427L193,420L175,416L178,421L175,427L173,428L171,424L174,422L170,421L164,432L157,425L157,414L140,395L177,394L180,381L185,376L188,362L183,353L178,352L178,343L208,338L212,331L234,318ZM291,639L290,649L300,640L305,649L313,644L315,652L309,660L300,656L297,660L301,664L298,674L289,679L284,687L278,686L284,690L291,687L299,706L303,708L299,715L297,722L290,722L291,730L278,737L256,719L248,720L228,687L230,686L234,693L238,688L232,689L233,682L222,678L218,668L226,663L226,653L258,658L261,651L270,651L274,646L283,653L282,650L288,645L285,640L291,639ZM383,404L390,403L391,408L384,414L382,423L395,424L395,429L403,433L426,429L435,419L442,420L443,413L453,411L464,416L469,413L473,424L480,420L484,432L476,444L478,454L473,463L479,466L483,477L490,481L488,490L481,492L480,503L473,508L467,506L464,512L460,506L454,509L441,505L432,513L423,508L422,513L408,510L399,516L374,513L372,518L331,493L330,486L318,482L322,481L325,470L332,468L333,463L327,461L324,451L333,453L330,448L335,438L347,441L338,427L342,426L344,415L349,415L355,405L360,412L361,408L376,412L383,404ZM338,409L338,420L326,420L331,405L338,409ZM481,500L495,504L495,512L501,513L504,533L492,544L492,550L480,558L471,573L473,580L466,587L449,583L436,591L428,586L419,594L408,598L404,607L396,608L377,586L381,580L376,576L378,571L372,569L373,548L381,537L374,513L399,516L408,510L422,513L424,508L431,513L441,505L454,509L460,506L464,512L467,506L473,508L481,500ZM308,483L330,486L331,493L378,522L381,537L373,548L372,569L378,571L376,576L381,580L377,586L389,596L387,598L393,606L376,612L372,625L369,626L363,617L350,624L345,612L337,613L325,595L326,586L323,587L325,583L321,577L316,577L316,582L312,578L314,582L309,580L296,589L292,583L293,579L299,578L299,571L280,539L284,531L280,513L295,496L308,489L308,483ZM525,302L541,308L546,324L557,334L556,338L558,335L569,346L576,345L575,351L580,362L595,363L597,366L592,369L588,392L577,396L570,406L571,418L552,431L536,430L534,424L529,423L532,432L524,431L515,436L513,430L509,435L499,425L483,427L479,420L473,424L469,415L471,397L455,375L457,365L454,365L453,358L460,355L457,349L463,349L464,344L471,349L477,345L480,322L484,327L488,322L499,324L498,313L500,316L506,315L507,306L514,310L516,304L520,306L525,302ZM492,544L511,548L521,558L515,562L514,585L508,584L510,595L503,596L490,607L489,624L475,617L468,634L462,633L466,645L459,651L462,658L454,663L455,667L440,668L434,672L421,667L412,670L405,657L373,642L369,626L375,622L376,612L387,606L404,607L408,598L419,594L428,586L436,591L449,583L466,587L473,580L471,573L480,558L492,550L492,544ZM471,240L477,246L485,245L494,249L493,256L497,255L506,265L526,259L532,264L532,256L539,254L550,262L563,276L563,282L568,288L568,308L564,311L559,309L558,318L550,327L538,307L516,304L512,311L507,306L508,313L497,314L499,324L488,322L484,327L480,322L477,345L471,349L464,344L463,349L459,349L456,337L450,341L455,326L450,322L450,316L443,314L442,303L431,299L433,293L428,290L436,270L434,263L426,255L436,250L435,245L446,246L450,242L460,245L471,240ZM551,47L555,57L546,64L542,63L543,71L534,78L533,86L521,89L519,94L493,86L498,80L500,63L505,61L506,54L511,56L521,55L526,57L541,53L545,49L551,47ZM184,531L193,533L192,539L196,541L206,541L208,548L224,546L241,559L238,563L240,570L236,568L234,574L228,572L216,576L212,583L212,586L222,586L228,603L223,612L226,615L226,632L222,636L225,662L222,661L213,646L185,627L191,633L174,624L149,626L143,587L148,573L158,562L160,552L172,546L178,548L184,531ZM625,91L638,104L656,98L667,103L675,113L691,108L700,114L704,110L721,111L733,120L731,130L728,132L730,143L734,144L729,167L724,179L719,183L722,189L702,207L704,215L709,214L710,220L703,225L703,232L696,230L685,238L677,233L678,238L675,237L667,215L661,217L652,206L642,202L642,192L632,181L615,177L621,169L624,171L627,149L623,141L621,152L613,153L620,140L614,137L615,130L612,130L615,126L612,124L612,116L616,113L613,112L620,93L625,91ZM329,62L333,74L340,80L329,97L326,107L331,111L328,141L323,142L325,149L319,149L318,153L313,148L305,152L304,157L294,157L295,173L290,174L284,167L280,172L274,164L261,167L257,163L253,166L235,163L228,158L199,157L194,154L198,144L190,139L191,131L173,130L175,118L178,117L175,112L188,104L188,96L192,96L189,92L195,95L215,91L219,90L216,85L224,78L234,83L235,80L243,81L244,77L252,78L256,85L264,87L272,79L286,82L295,75L314,74L316,67L322,68L329,62ZM726,99L756,104L762,111L776,110L782,121L782,136L789,137L802,130L802,136L811,143L810,149L798,151L799,158L803,161L798,173L800,174L796,177L801,179L796,179L797,184L791,188L795,190L792,198L788,200L780,196L780,202L777,205L782,211L776,213L779,218L766,217L762,221L763,225L758,227L753,224L755,228L746,238L739,237L723,243L718,240L715,243L712,239L710,245L706,244L701,234L703,225L710,220L709,214L704,215L702,207L722,189L719,183L726,176L734,144L730,143L728,132L731,130L733,120L728,119L724,107L726,99ZM458,117L475,118L477,125L483,119L487,122L485,129L489,132L499,129L499,131L528,138L529,145L538,144L545,154L559,159L559,163L548,163L542,172L546,180L538,185L528,181L524,171L526,168L516,169L513,164L499,166L494,178L482,176L485,168L483,166L472,176L469,169L462,169L455,159L458,154L456,144L460,144L457,138L460,143L461,136L458,132L459,128L455,127L460,122L458,117ZM511,164L516,169L527,168L524,171L528,181L538,185L546,180L549,191L546,197L552,203L550,208L536,214L540,232L534,235L528,229L524,237L525,253L532,257L532,264L526,259L506,265L497,255L493,256L494,249L485,245L477,246L472,240L460,245L449,242L439,234L441,227L426,219L426,214L431,215L439,202L445,199L444,188L452,196L457,188L466,184L469,175L479,173L480,166L485,168L482,176L494,178L499,166L511,164ZM561,55L564,60L569,56L580,60L578,72L573,76L576,80L582,81L583,74L588,73L585,77L588,80L611,88L625,87L627,91L620,93L617,106L605,112L603,117L596,117L593,126L588,126L577,157L579,165L585,173L577,185L567,185L543,174L548,163L556,165L559,159L545,154L536,143L529,145L528,138L507,133L507,121L503,124L500,120L506,115L515,116L513,110L517,107L519,91L533,86L534,78L543,71L542,63L561,55ZM133,14L136,22L141,15L142,17L145,16L147,19L147,19L153,21L160,33L162,31L176,32L175,39L166,47L174,55L174,61L181,65L182,71L188,66L191,71L179,82L188,85L192,96L188,96L188,104L175,112L178,117L175,118L173,131L164,147L163,141L157,137L135,141L122,134L124,131L113,128L117,111L109,105L110,99L107,98L114,88L111,57L116,46L123,42L129,23L129,15L133,14ZM426,255L434,263L436,270L428,290L433,293L431,299L442,303L443,314L450,316L450,322L455,326L450,341L457,338L460,355L428,359L407,374L402,370L412,367L421,353L396,346L388,339L382,341L379,336L371,343L366,334L362,342L352,344L354,332L360,334L363,326L370,325L372,305L381,306L381,300L387,290L394,290L399,275L426,255ZM360,79L368,86L376,88L377,97L383,96L383,100L381,99L380,100L380,101L387,106L372,113L374,120L371,125L376,135L369,138L373,141L378,165L389,168L385,169L387,174L394,172L391,181L401,177L394,186L387,189L390,199L376,195L360,200L357,198L359,192L352,195L345,186L336,194L331,184L321,183L328,170L327,163L319,161L321,150L326,147L323,142L328,141L331,111L326,108L329,97L339,82L360,79ZM216,244L240,253L246,250L253,257L257,248L275,248L287,257L292,253L298,259L303,252L313,258L311,265L315,271L306,293L294,300L289,310L285,309L284,313L291,311L288,320L284,324L281,319L276,321L272,324L273,331L267,337L264,336L264,331L256,338L251,336L242,330L245,327L242,322L233,318L212,331L208,338L190,341L188,336L194,330L189,321L193,316L190,311L193,302L191,293L193,285L184,268L192,267L204,247L216,244ZM395,216L405,226L410,220L411,228L416,218L425,216L441,227L439,234L449,242L446,246L435,245L436,250L420,257L408,270L401,273L394,290L388,290L382,299L363,305L362,294L358,286L353,286L352,274L342,265L341,256L348,254L346,250L352,245L350,241L359,243L356,232L383,227L393,222L395,216ZM270,532L273,535L269,538L269,542L280,538L292,555L292,562L297,566L299,578L292,580L296,589L309,580L314,582L312,578L316,582L316,577L321,577L330,603L333,603L337,613L345,612L346,620L341,620L342,625L336,629L334,625L330,629L326,627L328,633L305,649L300,640L290,649L290,638L285,640L288,645L282,650L283,653L274,646L270,651L261,651L258,658L226,653L223,649L222,636L226,632L226,615L223,612L228,603L222,586L212,586L212,583L216,576L228,572L234,574L236,568L240,570L238,563L241,559L238,558L238,554L253,551L259,535L270,532ZM366,334L371,343L379,336L382,341L388,339L396,346L421,353L412,367L402,370L406,374L428,359L436,360L440,356L445,359L452,355L454,365L457,365L455,375L471,397L469,413L443,413L442,420L435,419L426,429L403,433L395,429L395,424L382,423L384,414L391,408L390,403L382,403L376,412L361,408L360,412L355,405L349,415L339,418L339,410L331,405L325,420L307,401L312,390L310,382L299,386L301,376L292,375L296,354L309,356L320,349L320,353L325,352L335,338L343,337L346,345L355,345L366,334ZM781,217L778,223L785,226L784,235L788,234L792,243L795,243L791,246L796,252L765,261L762,265L748,268L729,289L741,297L740,299L726,312L721,310L725,310L729,309L732,304L722,306L715,315L699,305L699,299L690,295L698,287L696,281L700,273L693,259L700,255L710,240L723,243L739,237L746,238L755,228L753,224L758,227L763,225L762,221L766,217L781,217ZM643,237L650,245L677,259L681,266L694,264L700,273L696,281L698,287L690,296L682,299L667,290L662,299L652,301L652,306L658,307L659,319L654,322L658,330L648,341L640,340L635,357L625,359L619,366L622,375L617,378L613,376L613,367L597,366L595,363L602,358L590,353L586,344L584,350L576,351L576,345L569,346L558,335L556,338L557,334L550,325L558,318L559,309L564,311L568,308L568,288L563,282L563,276L573,275L573,269L578,264L587,266L589,259L600,255L609,256L607,262L611,263L615,257L622,261L624,255L629,260L635,253L631,248L634,247L634,241L641,249L642,247L637,238L643,237ZM313,148L318,153L321,150L320,163L327,163L328,170L321,182L322,185L331,184L336,194L345,187L352,195L359,192L357,198L361,200L384,195L390,199L387,203L394,215L393,222L356,232L359,243L350,241L352,245L346,250L348,254L344,253L334,261L322,255L313,258L303,252L298,254L301,245L297,226L305,221L294,200L302,194L298,193L300,185L297,183L303,179L295,173L294,157L304,157L305,152L313,148ZM285,168L291,174L290,180L287,179L285,168ZM482,41L486,46L506,54L505,61L500,63L500,75L488,77L490,82L472,80L466,75L468,68L462,64L462,69L459,70L446,65L434,71L432,62L441,56L449,57L453,55L453,51L458,49L457,50L463,54L461,49L468,43L478,44L482,41ZM196,155L214,160L228,158L235,163L253,166L257,163L261,167L274,164L280,172L284,167L288,179L294,173L303,179L297,183L300,185L298,193L302,194L293,199L298,213L305,221L297,226L301,245L297,252L301,253L300,259L294,258L292,253L287,257L274,247L257,248L253,257L246,250L240,253L216,244L222,234L227,234L236,217L228,209L211,206L209,201L213,189L209,188L209,181L200,183L194,178L190,183L180,180L181,175L176,170L187,157L196,155ZM614,108L613,112L616,113L612,116L612,124L615,126L612,130L615,130L614,137L620,140L613,153L621,152L623,141L627,150L624,171L621,169L615,177L632,181L642,192L642,202L652,206L661,217L667,215L675,237L678,238L677,233L685,238L696,230L702,232L706,248L693,259L694,264L681,266L677,259L650,245L643,237L637,238L642,247L641,249L634,241L634,247L631,248L635,253L629,260L624,255L622,261L615,257L611,263L607,262L609,256L600,255L589,259L587,266L578,264L573,269L573,275L567,276L539,254L532,257L525,253L524,241L528,230L532,230L534,235L540,232L536,214L550,208L552,203L546,197L549,191L547,176L567,185L578,185L585,173L579,165L577,157L587,128L593,126L596,117L603,117L605,112L614,108Z";
 const X=lon=>(lon+9.5)*0.766044*93.2434, Y=lat=>(43.9-lat)*93.2434;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
-
-const MONTES=[
- {id:'M1',n:'Monte de pino · Segovia',esp:['pino silvestre'],lat:40.85,lon:-4.05,ha:7600,dato:'Pinar ordenado: se corta menos de lo que crece y se regenera solo.'},
- {id:'M2',n:'Monte de pino · Soria',esp:['pino silvestre','pino negral'],lat:41.85,lon:-2.75,ha:12400,dato:'La venta de madera paga los trabajos que mantienen el monte.'},
- {id:'M3',n:'Castañar · Valle del Tiétar',esp:['castaño'],lat:40.2,lon:-5.15,ha:1900,dato:'El castaño abandonado se seca; cortarlo en turnos lo rejuvenece.'},
- {id:'M4',n:'Robledal · Navarra',esp:['roble','haya'],lat:42.85,lon:-1.6,ha:5300,dato:'Clara selectiva: se quitan pies débiles para que crezcan los mejores.'},
- {id:'M5',n:'Monte vecinal · Lugo',esp:['pino radiata','eucalipto','castaño'],lat:43.0,lon:-7.55,ha:9800,dato:'Montes vecinales: la venta de madera revierte en la parroquia.'},
- {id:'M6',n:'Monte de pino · Cuenca',esp:['pino negral','pino laricio'],lat:40.2,lon:-1.95,ha:15200,dato:'Menos combustible acumulado, menos riesgo de gran incendio.'},
-];
-const ASERR=[
- {id:'A1',n:'Aserradero · Segovia',lat:40.88,lon:-4.02,esp:['pino silvestre']},
- {id:'A2',n:'Aserradero · Soria',lat:41.93,lon:-2.88,esp:['pino silvestre','pino negral']},
- {id:'A3',n:'Aserradero · Tiétar',lat:40.22,lon:-5.25,esp:['castaño','pino negral']},
- {id:'A4',n:'Aserradero · Navarra',lat:43.0,lon:-1.9,esp:['roble','haya']},
- {id:'A5',n:'Aserradero · Lugo',lat:43.0,lon:-7.56,esp:['pino radiata','eucalipto','castaño']},
- {id:'A6',n:'Aserradero · Cuenca',lat:40.07,lon:-2.13,esp:['pino negral','pino laricio']},
-];
-const TALL=[
- {id:'T1',n:'Taller · El Espinar',lat:40.72,lon:-4.25,hace:['bancos','mobiliario urbano','mesas'],cap:20},
- {id:'T2',n:'Taller · Soria',lat:41.76,lon:-2.47,hace:['bancos','pérgolas','juegos infantiles'],cap:30},
- {id:'T3',n:'Taller · Candeleda',lat:40.15,lon:-5.24,hace:['pérgolas','porches','muebles a medida'],cap:10},
- {id:'T4',n:'Taller · Arenas de San Pedro',lat:40.2,lon:-5.09,hace:['tarimas','vallas','pérgolas'],cap:12},
- {id:'T5',n:'Taller · Madrid norte',lat:40.55,lon:-3.63,hace:['mobiliario urbano','jardineras','tarimas'],cap:40},
- {id:'T6',n:'Taller · Burgos',lat:42.34,lon:-3.7,hace:['bancos','mesas','vallas'],cap:25},
- {id:'T7',n:'Taller · Pamplona',lat:42.81,lon:-1.65,hace:['muebles a medida','mesas','pérgolas'],cap:15},
- {id:'T8',n:'Taller · Lugo',lat:43.01,lon:-7.56,hace:['mobiliario urbano','vallas','tarimas'],cap:25},
- {id:'T9',n:'Taller · Cuenca',lat:40.07,lon:-2.14,hace:['bancos','jardineras','juegos infantiles'],cap:20},
- {id:'T10',n:'Taller · León',lat:42.6,lon:-5.57,hace:['mesas','bancos','muebles a medida'],cap:18},
- {id:'T11',n:'Taller · Lleida',lat:41.62,lon:0.62,hace:['pérgolas','jardineras','tarimas'],cap:15},
- {id:'T12',n:'Taller · Sevilla',lat:37.39,lon:-5.98,hace:['mobiliario urbano','pérgolas','muebles a medida'],cap:20},
-];
-const CLI=[
- {n:'Ayto. de Ávila',tipo:'publico',lat:40.66,lon:-4.7},{n:'Estudio paisajismo Madrid',tipo:'profesional',lat:40.42,lon:-3.7},
- {n:'Casa rural en Candeleda',tipo:'turismo',lat:40.16,lon:-5.24},{n:'Ayto. de Soria',tipo:'publico',lat:41.76,lon:-2.46},
- {n:'Arquitecta en Valladolid',tipo:'profesional',lat:41.65,lon:-4.72},{n:'Albergue en Picos de Europa',tipo:'turismo',lat:43.2,lon:-4.85},
- {n:'Ayto. de Cuenca',tipo:'publico',lat:40.07,lon:-2.13},{n:'Paisajista en Zaragoza',tipo:'profesional',lat:41.65,lon:-0.88},
-];
-const COM={publico:.08,profesional:.12,turismo:.20,particular:.20};
-const TIPO={publico:'Espacio público',profesional:'Profesional',turismo:'Turismo rural',particular:'Particular'};
-const PRECIO={banco:450,'pérgola':2800,mesa:600,jardinera:220,tarima:85,valla:60,'juego infantil':3200,mueble:900,porche:4200};
-const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-const near=(arr,p,f=()=>true)=>arr.filter(f).sort((a,b)=>km(a,p)-km(b,p));
-
-const orders=[];let current=null;
+const eur=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'})+' €';
 const $=id=>document.getElementById(id);
 
+// Catalogue: what can be made, unit price, and the problems it solves
+const PROD={
+ banco:{n:'Bancos',u:'ud',p:450,m3:.12,kw:['banco','sentar','descanso','asiento']},
+ mesa:{n:'Mesas de merendero',u:'ud',p:650,m3:.25,kw:['mesa','merendero','picnic','comer']},
+ pergola:{n:'Pérgolas',u:'ud',p:2800,m3:1.6,kw:['pérgola','pergola','sombra','sol','calor','toldo']},
+ tarima:{n:'Tarimas y terrazas',u:'m²',p:85,m3:.03,kw:['tarima','terraza','suelo','deck','tablado']},
+ valla:{n:'Vallas y cercados',u:'m',p:60,m3:.02,kw:['valla','cerca','cercado','cerrar','vallado','ganado']},
+ jardinera:{n:'Jardineras y huertos',u:'ud',p:220,m3:.08,kw:['jardinera','huerto','plantas','macetero']},
+ juego:{n:'Parques infantiles',u:'ud',p:3200,m3:1.2,kw:['juego','infantil','niños','niñas','columpio','tobogán','parque infantil']},
+ mueble:{n:'Muebles a medida',u:'ud',p:900,m3:.3,kw:['mueble','armario','estantería','cocina','cama','muebles']},
+ porche:{n:'Porches',u:'ud',p:4200,m3:2.2,kw:['porche','entrada','cubierta']},
+ pasarela:{n:'Pasarelas y miradores',u:'m',p:650,m3:.15,kw:['pasarela','mirador','sendero','río','humedal','ruta']},
+ caseta:{n:'Casetas y refugios',u:'ud',p:7500,m3:4,kw:['caseta','refugio','almacén','cobertizo','aula','cabaña']},
+ senal:{n:'Señalética',u:'ud',p:180,m3:.03,kw:['cartel','señal','señalética','panel','indicador']},
+ fachada:{n:'Revestimientos de fachada',u:'m²',p:70,m3:.025,kw:['fachada','revestimiento','aislar','pared']},
+ estructura:{n:'Vigas y estructuras',u:'m³',p:1100,m3:1,kw:['viga','estructura','tejado','forjado','cubierta de madera']},
+};
+const PK=Object.keys(PROD);
+const SOL=[
+ ['Sombra en una plaza','Pérgolas que dan sombra y guardan carbono','pergola','El ayuntamiento de Ávila necesita dar sombra a la plaza mayor'],
+ ['Un parque para niños','Juegos infantiles de madera local','juego','Un pueblo de Soria quiere renovar el parque infantil'],
+ ['Un merendero','Mesas y bancos para un área recreativa','mesa','Área recreativa junto al río en Cuenca: 10 mesas de merendero y 10 bancos'],
+ ['La terraza de la casa rural','Tarima, pérgola y muebles hechos en la zona','tarima','Casa rural en Candeleda: terraza de 40 m² con pérgola'],
+ ['Un sendero o mirador','Pasarelas y miradores para rutas','pasarela','Pasarela de 60 m sobre un humedal en León'],
+ ['Un huerto escolar','Jardineras y vallas para un colegio','jardinera','Colegio en Valladolid: huerto escolar con 20 jardineras y vallado'],
+ ['Un refugio o aula en el monte','Casetas y refugios de madera','caseta','Ayuntamiento en Navarra: un aula de naturaleza de madera'],
+ ['Interiores a medida','Muebles y revestimientos para un proyecto','mueble','Arquitecta en Madrid: muebles a medida para una biblioteca'],
+];
+const ICON={pergola:'<path d="M6 18h36M10 18v24M38 18v24M14 12h20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="32" r="5" fill="#E3A548"/>',juego:'<path d="M8 42L18 10h4l10 32M12 30h16M32 42V22h10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>',mesa:'<path d="M6 20h36M12 20l-4 20M36 20l4 20M10 30h28" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>',tarima:'<path d="M4 30l20-10 20 10-20 10z" fill="#E3A548"/><path d="M10 33l20-10M17 36l20-10" stroke="#0F1F1A" stroke-width="1.5"/>',pasarela:'<path d="M4 30h40M8 30v10M20 30v10M32 30v10M44 30v10M4 22h40" stroke="currentColor" stroke-width="3" fill="none"/><path d="M4 42q10-4 20 0t20 0" stroke="#3F7A62" stroke-width="3" fill="none"/>',jardinera:'<rect x="8" y="26" width="32" height="14" rx="2" fill="#E3A548"/><path d="M16 26c0-8 4-12 8-14M24 26c0-6 6-10 10-10" stroke="#3F7A62" stroke-width="3" fill="none"/>',caseta:'<path d="M6 22L24 8l18 14v20H6z" fill="#E3A548"/><rect x="20" y="30" width="8" height="12" fill="#0F1F1A"/>',mueble:'<rect x="10" y="8" width="28" height="34" rx="2" stroke="currentColor" stroke-width="3" fill="none"/><path d="M10 20h28M10 31h28" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="14" r="2" fill="#E3A548"/>'};
+
+// Example network across Spain (names are generic; all data illustrative)
+const CITY=[['A Coruña',43.37,-8.4],['Lugo',43.01,-7.56],['Ourense',42.34,-7.86],['Oviedo',43.36,-5.85],['Santander',43.46,-3.8],['Bilbao',43.26,-2.93],['Pamplona',42.81,-1.65],['Huesca',42.14,-.41],['Lleida',41.62,.62],['Girona',41.98,2.82],['León',42.6,-5.57],['Burgos',42.34,-3.7],['Soria',41.76,-2.47],['Zaragoza',41.65,-.88],['Salamanca',40.97,-5.66],['Valladolid',41.65,-4.72],['Segovia',40.95,-4.12],['El Espinar',40.72,-4.25],['Ávila',40.66,-4.7],['Candeleda',40.15,-5.24],['Madrid',40.42,-3.7],['Cuenca',40.07,-2.14],['Teruel',40.34,-1.11],['Valencia',39.47,-.38],['Cáceres',39.47,-6.37],['Toledo',39.86,-4.02],['Albacete',38.99,-1.86],['Córdoba',37.88,-4.78],['Granada',37.18,-3.6],['Sevilla',37.39,-5.98],['Jaén',37.78,-3.79],['Murcia',37.99,-1.13]];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const TALL=CITY.map((c,i)=>{const sp=[];while(sp.length<4){const k=PK[Math.floor(rnd()*PK.length)];if(!sp.includes(k))sp.push(k)}return{id:'T'+(i+1),kind:'taller',n:'Taller · '+c[0],lugar:c[0],lat:c[1]+(rnd()-.5)*.1,lon:c[2]+(rnd()-.5)*.1,hace:sp,cap:Math.round(10+rnd()*30),emp:Math.round(3+rnd()*12)}});
+const MONTES=[
+ {n:'Monte vecinal · Lugo',lat:43.05,lon:-7.4,esp:['pino radiata','castaño','roble'],dato:'Monte vecinal: la venta de madera revierte en la parroquia.'},
+ {n:'Hayedo · Navarra',lat:42.95,lon:-1.3,esp:['haya','roble'],dato:'Cortas selectivas: se quitan los pies débiles para que crezcan los mejores.'},
+ {n:'Pinar · Soria',lat:41.9,lon:-2.75,esp:['pino silvestre','pino negral'],dato:'Pinar ordenado desde hace más de un siglo; regenera de forma natural.'},
+ {n:'Pinar · Segovia',lat:40.85,lon:-4.05,esp:['pino silvestre'],dato:'Se corta menos de lo que crece; la madera paga el cuidado del monte.'},
+ {n:'Castañar · Valle del Tiétar',lat:40.22,lon:-5.15,esp:['castaño','pino negral'],dato:'El castaño abandonado se seca; cortarlo en turnos lo rejuvenece.'},
+ {n:'Pinar · Cuenca',lat:40.2,lon:-1.95,esp:['pino laricio','pino negral'],dato:'Menos combustible acumulado, menos riesgo de gran incendio.'},
+ {n:'Robledal · León',lat:42.75,lon:-6.0,esp:['roble','castaño'],dato:'Robledal recuperado tras décadas de abandono.'},
+ {n:'Alcornocal · Cáceres',lat:39.6,lon:-6.6,esp:['pino piñonero','eucalipto'],dato:'Montes mixtos donde la gestión reduce el riesgo de incendio.'},
+ {n:'Pinar · Teruel',lat:40.4,lon:-1.3,esp:['pino silvestre','pino laricio'],dato:'Montes de utilidad pública que fijan población rural.'},
+ {n:'Pinar · Jaén',lat:37.9,lon:-2.9,esp:['pino laricio','pino carrasco'],dato:'Pinares de sierra gestionados para madera y biodiversidad.'},
+].map((m,i)=>({...m,id:'M'+(i+1),kind:'monte'}));
+const ASERR=MONTES.map((m,i)=>({id:'A'+(i+1),kind:'aserradero',n:'Aserradero · '+m.n.split('·')[1].trim(),lat:m.lat-.12,lon:m.lon+.15,esp:m.esp}));
+const CLI=[['Ayto. de Ávila','publico',40.66,-4.7],['Estudio de paisajismo · Madrid','profesional',40.45,-3.68],['Casa rural · Candeleda','turismo',40.17,-5.22],['Ayto. de Soria','publico',41.76,-2.46],['Arquitecta · Valladolid','profesional',41.65,-4.72],['Albergue · Picos de Europa','turismo',43.2,-4.85],['Ayto. de Cuenca','publico',40.07,-2.13],['Paisajista · Zaragoza','profesional',41.65,-.88],['Hotel rural · Teruel','turismo',40.34,-1.11],['Ayto. de Lugo','publico',43.01,-7.56]].map((c,i)=>({id:'C'+(i+1),kind:'cliente',n:c[0],tipo:c[1],lat:c[2],lon:c[3]}));
+const COM={publico:.08,profesional:.12,turismo:.20,particular:.20};
+const TIPO={publico:'Espacio público',profesional:'Profesional',turismo:'Turismo rural',particular:'Particular'};
+const ALL=[...MONTES,...ASERR,...TALL,...CLI];
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const near=(arr,p,f=()=>true)=>arr.filter(f).sort((a,b)=>km(a,p)-km(b,p));
+const COL={monte:'var(--sage)',aserradero:'var(--wood)',taller:'var(--ink)',cliente:'var(--amber)'};
+const KIND={monte:'Monte PEFC',aserradero:'Aserradero',taller:'Taller certificado',cliente:'Cliente'};
+
+const orders=[];let current=null,selected=null;
+const vb={x:0,y:0,w:1000,h:746};
+const layers={monte:true,aserradero:true,taller:true,cliente:true};let prodF='',query='';
+
 function stats(){
-  const gmv=orders.reduce((s,o)=>s+o.total,0),com=orders.reduce((s,o)=>s+o.comision,0);
-  const co2=orders.reduce((s,o)=>s+o.co2,0),kmm=orders.length?orders.reduce((s,o)=>s+o.kmTotal,0)/orders.length:0;
+  const gmv=orders.reduce((s,o)=>s+o.total,0),com=orders.reduce((s,o)=>s+o.comision,0),co2=orders.reduce((s,o)=>s+o.co2,0),kmm=orders.length?orders.reduce((s,o)=>s+o.kmTotal,0)/orders.length:0;
   $('i1').textContent=orders.length;$('i2').textContent=co2.toFixed(1).replace('.',',')+' t';$('i3').textContent=Math.round(kmm)+' km';$('i4').textContent=eur(gmv-com);
   $('stats').innerHTML=[[TALL.length,'talleres'],[MONTES.length,'montes PEFC'],[orders.length,'pedidos'],[eur(gmv),'en pedidos'],[eur(com),'comisión']].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  $('netc').textContent=`· ${TALL.length} talleres · ${ASERR.length} aserraderos · ${MONTES.length} montes`;
 }
+const visible=p=>layers[p.kind]&&(!query||(p.n+' '+(p.esp||[]).join(' ')+' '+(p.hace||[]).map(k=>PROD[k].n).join(' ')).toLowerCase().includes(query));
+const dimmed=p=>prodF&&p.kind==='taller'&&!p.hace.includes(prodF);
 
 function drawMap(){
-  const pts=[];
-  const dot=(p,c,r,label,kind)=>`<circle cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${r}" fill="${c}" stroke="var(--panel)" stroke-width="2" data-t="${esc(kind+': '+label)}"/>`;
-  let s=`<path d="${SPAIN}" fill="var(--land)" stroke="var(--landedge)" stroke-width="1"/>`;
-  MONTES.forEach(m=>s+=`<circle cx="${X(m.lon)}" cy="${Y(m.lat)}" r="22" fill="var(--sage)" opacity=".18"/>`);
-  if(current){
-    const o=current,seq=[o.monte,o.aserradero];
-    let d=`M${X(o.monte.lon)},${Y(o.monte.lat)} L${X(o.aserradero.lon)},${Y(o.aserradero.lat)}`;
+  const z=1000/vb.w, r=v=>(v/Math.sqrt(z)).toFixed(2);
+  let s=`<path d="${SPAIN}" fill="var(--land)" stroke="var(--landedge)" stroke-width="${(1/z).toFixed(2)}"/>`;
+  if(layers.monte)MONTES.forEach(m=>s+=`<circle cx="${X(m.lon)}" cy="${Y(m.lat)}" r="${r(24)}" fill="var(--sage)" opacity=".16"/>`);
+  if(current){const o=current;let d=`M${X(o.monte.lon)},${Y(o.monte.lat)} L${X(o.aserradero.lon)},${Y(o.aserradero.lat)}`;
     o.asig.forEach(a=>{d+=` M${X(o.aserradero.lon)},${Y(o.aserradero.lat)} L${X(a.t.lon)},${Y(a.t.lat)} L${X(o.cliente.lon)},${Y(o.cliente.lat)}`});
-    s+=`<path class="route" d="${d}"/>`;
-  }
-  s+=MONTES.map(m=>dot(m,'var(--sage)',7,m.n+' · '+m.esp.join(', '),'Monte PEFC')).join('');
-  s+=ASERR.map(a=>dot(a,'var(--wood)',6,a.n,'Aserradero')).join('');
-  s+=TALL.map(t=>dot(t,'var(--ink)',6,t.n+' · '+t.hace.join(', '),'Taller')).join('');
-  s+=CLI.map(c=>dot(c,'var(--amber)',5,c.n+' ('+TIPO[c.tipo]+')','Cliente potencial')).join('');
-  if(current){const c=current.cliente;s+=`<circle cx="${X(c.lon)}" cy="${Y(c.lat)}" r="12" fill="var(--amber)" stroke="var(--panel)" stroke-width="3" data-t="${esc('Cliente: '+c.nombre)}"/>`}
-  $('map').innerHTML=s;
+    s+=`<path class="route" style="stroke-width:${(3.5/z).toFixed(2)}" d="${d}"/>`}
+  const rad={monte:8,aserradero:6.5,taller:6.5,cliente:5.5};
+  for(const k of ['monte','aserradero','taller','cliente'])for(const p of ALL.filter(q=>q.kind===k&&visible(q)))
+    s+=`<circle class="mk${dimmed(p)?' dim':''}" data-id="${p.id}" cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${r(rad[k])}" fill="${COL[k]}" stroke="var(--panel)" stroke-width="${r(2)}"/>`;
+  if(current){const c=current.cliente;s+=`<circle cx="${X(c.lon)}" cy="${Y(c.lat)}" r="${r(12)}" fill="var(--amber)" stroke="var(--panel)" stroke-width="${r(3)}"/>`}
+  if(selected)s+=`<circle class="sel" cx="${X(selected.lon)}" cy="${Y(selected.lat)}" r="${r(14)}" style="stroke-width:${r(3)}"/>`;
+  const m=$('map');m.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);m.innerHTML=s;
 }
-$('map').addEventListener('mousemove',e=>{const t=e.target.getAttribute&&e.target.getAttribute('data-t'),tip=$('tip');if(!t){tip.hidden=true;return}const r=$('mw').getBoundingClientRect();tip.textContent=t;tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+12,r.width-250)+'px';tip.style.top=(e.clientY-r.top+12)+'px'});
-$('map').addEventListener('mouseleave',()=>$('tip').hidden=true);
+function zoomTo(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){const w=Math.min(1000,Math.max(120,vb.w/f));const h=w*.746;vb.x=cx-(cx-vb.x)*w/vb.w;vb.y=cy-(cy-vb.y)*h/vb.h;vb.w=w;vb.h=h;drawMap()}
+function focus(p,w=260){vb.w=w;vb.h=w*.746;vb.x=X(p.lon)-w/2;vb.y=Y(p.lat)-vb.h/2;drawMap()}
+$('zin').onclick=()=>zoomTo(1.6);$('zout').onclick=()=>zoomTo(1/1.6);$('zre').onclick=()=>{Object.assign(vb,{x:0,y:0,w:1000,h:746});drawMap()};
+{const mw=$('mw');let st=null,moved=false;
+ mw.addEventListener('wheel',e=>{e.preventDefault();const b=$('map').getBoundingClientRect();const sc=Math.min(b.width/vb.w,b.height/vb.h);const cx=vb.x+(e.clientX-b.left-(b.width-vb.w*sc)/2)/sc,cy=vb.y+(e.clientY-b.top-(b.height-vb.h*sc)/2)/sc;zoomTo(e.deltaY<0?1.25:.8,cx,cy)},{passive:false});
+ mw.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+ window.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;mw.classList.add('drag')}if(!moved)return;const b=$('map').getBoundingClientRect();const sc=Math.min(b.width/vb.w,b.height/vb.h);vb.x=st.vx-dx/sc;vb.y=st.vy-dy/sc;drawMap()});
+ window.addEventListener('pointerup',e=>{mw.classList.remove('drag');if(st&&!moved){const id=e.target.getAttribute&&e.target.getAttribute('data-id');if(id)showPlace(ALL.find(p=>p.id===id))}st=null});
+ mw.addEventListener('mousemove',e=>{const id=e.target.getAttribute&&e.target.getAttribute('data-id'),tip=$('tip');if(!id||st){tip.hidden=true;return}const p=ALL.find(q=>q.id===id);const r=mw.getBoundingClientRect();tip.textContent=KIND[p.kind]+': '+p.n;tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+12,r.width-250)+'px';tip.style.top=(e.clientY-r.top+12)+'px'});
+ mw.addEventListener('mouseleave',()=>$('tip').hidden=true);}
 
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){return '<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#14231E"/></svg>'}}
 
+function showPlace(p){
+  selected=p;drawMap();$('rtitle').textContent=KIND[p.kind];$('oid').textContent='';
+  let h=`<div style="font:600 26px/1.1 Oswald,sans-serif;text-transform:uppercase" id="pn"></div>`;
+  if(p.kind==='taller'){
+    const a=near(ASERR,p)[0],m=near(MONTES,p)[0];
+    h+=`<div class="k">Fabrica</div><div class="tags">${p.hace.map(k=>`<span>${esc(PROD[k].n)}</span>`).join('')}</div>
+    <div class="k">Ficha</div><div class="row"><span>Cadena de custodia</span><span>PEFC</span></div><div class="row"><span>Capacidad</span><span>${p.cap} pedidos/mes</span></div><div class="row"><span>Empleos</span><span>${p.emp}</span></div><div class="row"><span>Madera de</span><span>${esc(m.n)} · ${Math.round(km(p,m))} km</span></div><div class="row"><span>Aserradero</span><span>${Math.round(km(p,a))} km</span></div>
+    <button class="go act" id="pa">Pedir a este taller</button>`;
+  }else if(p.kind==='monte'){
+    const ts=near(TALL,p).slice(0,4);
+    h+=`<div class="k">Especies</div><div class="tags">${p.esp.map(e=>`<span>${esc(e)}</span>`).join('')}</div>
+    <div class="k">Por qué se corta</div><p style="margin:0" id="pd"></p>
+    <div class="k">Talleres que usan su madera</div>${ts.map(t=>`<div class="row"><span>${esc(t.n)}</span><span>${Math.round(km(p,t))} km</span></div>`).join('')}
+    <div class="qr"><div>${qrSvg('Toca Monte · '+p.n)}</div><div>Esto es lo que ve quien escanea una pieza hecha con madera de este monte.</div></div>`;
+  }else if(p.kind==='aserradero'){
+    h+=`<div class="k">Especies</div><div class="tags">${p.esp.map(e=>`<span>${esc(e)}</span>`).join('')}</div><div class="k">Sirve a</div>${near(TALL,p).slice(0,5).map(t=>`<div class="row"><span>${esc(t.n)}</span><span>${Math.round(km(p,t))} km</span></div>`).join('')}`;
+  }else{
+    h+=`<div class="row"><span>Tipo</span><span>${TIPO[p.tipo]}</span></div><div class="row"><span>Comisión</span><span>${Math.round(COM[p.tipo]*100)} %</span></div><div class="k">Talleres más cercanos</div>${near(TALL,p).slice(0,4).map(t=>`<div class="row"><span>${esc(t.n)}</span><span>${Math.round(km(p,t))} km</span></div>`).join('')}<button class="go act" id="pa">Hacer un pedido para este cliente</button>`;
+  }
+  h+=`<p class="note">Datos de ejemplo.</p>`;
+  $('order').innerHTML=h;$('pn').textContent=p.n;if($('pd'))$('pd').textContent=p.dato;
+  if($('pa'))$('pa').onclick=()=>{tab('A');$('q').value=p.kind==='taller'?`Quiero ${PROD[p.hace[0]].n.toLowerCase()} del ${p.n.toLowerCase()} para `:`${p.n}: necesitamos `;$('q').focus()};
+}
+
+const STEPS=['Presupuesto','Aceptado','En fabricación','Entregado'];
 function renderOrder(o){
-  $('oid').textContent=o.id;
-  const steps=[['var(--sage)',o.monte.n,'monte PEFC'],['var(--wood)',o.aserradero.n,Math.round(km(o.monte,o.aserradero))+' km']]
-    .concat(o.asig.map(a=>['var(--ink)',a.t.n+' · '+a.tarea,eur(a.importe)])).concat([['var(--amber)',o.cliente.nombre,TIPO[o.cliente.tipo]]]);
-  $('order').innerHTML=`
-   <div class="k">Pedido</div><div style="font-size:17px;font-weight:700" id="opz"></div>
-   <div class="big" style="margin-top:10px">${eur(o.total)}</div>
+  selected=null;$('rtitle').textContent='Pedido';$('oid').textContent=o.id;
+  const steps=[['var(--sage)',o.monte.n,'monte PEFC'],['var(--wood)',o.aserradero.n,Math.round(km(o.monte,o.aserradero))+' km']].concat(o.asig.map(a=>['var(--ink)',a.t.n+' · '+a.tarea,eur(a.importe)])).concat([['var(--amber)',o.cliente.nombre,TIPO[o.cliente.tipo]]]);
+  const nx=['Aceptar presupuesto','Pasar a fabricación','Marcar como entregado',''][o.estado];
+  $('order').innerHTML=`<div class="k" style="margin-top:0">Solución</div><div style="font-size:17px;font-weight:700" id="opz"></div>
+   <div class="track">${STEPS.map((s,i)=>`<div class="${i<=o.estado?'on':''}">${s}</div>`).join('')}</div>
+   <div class="big" style="margin-top:8px">${eur(o.total)}</div>
    <div class="k">Recorrido de la madera</div>
    ${steps.map(s=>`<div class="st"><span class="dot" style="background:${s[0]}"></span><span>${esc(s[1])}</span><span>${esc(s[2])}</span></div>`).join('')}
    <div class="k">Cuentas</div>
@@ -328,70 +440,83 @@ function renderOrder(o){
    <div class="row"><span>Madera local (monte → cliente)</span><span>${Math.round(o.kmTotal)} km</span></div>
    <div class="row"><span>CO₂ guardado en la madera</span><span>${o.co2.toFixed(1).replace('.',',')} t</span></div>
    <div class="row"><span>Plazo estimado</span><span>${esc(o.plazo)} días</span></div>
-   <div class="qr"><div>${qrSvg('Toca Monte · '+o.id+' · '+o.monte.n)}</div><div><b>Ficha del monte</b><br><span id="odato"></span></div></div>
-   <p class="note">Prototipo con datos de ejemplo: talleres, montes y precios son ilustrativos.</p>`;
-  $('opz').textContent=o.pieza;$('odato').textContent=o.monte.n+'. '+o.monte.dato;
+   ${nx?`<button class="go act" id="adv">${nx}</button><p class="note">${o.estado===0?'El pago queda custodiado hasta la entrega.':'Simulación del seguimiento del pedido.'}</p>`:''}
+   ${o.estado===3?`<div class="qr"><div>${qrSvg('Toca Monte · '+o.id+' · '+o.monte.n)}</div><div><b>Ficha del monte</b><br><span id="odato"></span></div></div>`:''}
+   <p class="note">Prototipo con datos de ejemplo.</p>`;
+  $('opz').textContent=o.pieza;if($('odato'))$('odato').textContent=o.monte.n+'. '+o.monte.dato;
+  if($('adv'))$('adv').onclick=()=>{o.estado++;renderOrder(o);if(o.estado===3)say('Pedido '+o.id+' entregado. La ficha del monte ya está en el QR de cada pieza.','bot')};
 }
 
 function build(plan){
   const cl=plan.cliente||{};const cli={nombre:String(cl.nombre||'Cliente'),tipo:COM[cl.tipo]!==undefined?cl.tipo:'particular',lat:Math.min(43.8,Math.max(36,+cl.lat||40.42)),lon:Math.min(3.3,Math.max(-9.3,+cl.lon||-3.7))};
-  const T=id=>TALL.find(t=>t.id===String(id));
-  let asig=(plan.asignaciones||[]).map(a=>({t:T(a.taller_id),tarea:String(a.tarea||'fabricación'),importe:Math.max(0,+a.importe||0)})).filter(a=>a.t);
-  if(!asig.length){const t=near(TALL,cli)[0];asig=[{t,tarea:'fabricación',importe:1000}]}
+  let asig=(plan.asignaciones||[]).map(a=>({t:TALL.find(t=>t.id===String(a.taller_id)),tarea:String(a.tarea||'fabricación'),importe:Math.max(0,+a.importe||0)})).filter(a=>a.t);
+  if(!asig.length)asig=[{t:near(TALL,cli)[0],tarea:'fabricación',importe:1000}];
   const ase=ASERR.find(a=>a.id===String(plan.aserradero_id))||near(ASERR,asig[0].t)[0];
   const mon=MONTES.find(m=>m.id===String(plan.monte_id))||near(MONTES,ase)[0];
-  const total=asig.reduce((s,a)=>s+a.importe,0);
-  const vol=Math.max(.1,+plan.volumen_m3||total/1500);
+  const total=asig.reduce((s,a)=>s+a.importe,0),vol=Math.max(.1,+plan.volumen_m3||total/1500);
   const kmTotal=km(mon,ase)+asig.reduce((s,a)=>s+km(ase,a.t)+km(a.t,cli),0)/asig.length;
-  const o={id:'TM-'+String(orders.length+1).padStart(4,'0'),pieza:String(plan.pieza||'Pedido a medida'),cliente:cli,asig,aserradero:ase,monte:mon,total,comision:total*COM[cli.tipo],co2:vol*0.8,kmTotal,plazo:String(plan.plazo_dias||21)};
-  orders.push(o);current=o;stats();drawMap();renderOrder(o);return o;
+  const o={id:'TM-'+String(orders.length+1).padStart(4,'0'),pieza:String(plan.pieza||'Pedido a medida'),cliente:cli,asig,aserradero:ase,monte:mon,total,comision:total*COM[cli.tipo],co2:vol*.8,kmTotal,plazo:String(plan.plazo_dias||21),estado:0};
+  orders.push(o);current=o;stats();
+  const xs=[mon,ase,cli,...asig.map(a=>a.t)].map(p=>X(p.lon)),ys=[mon,ase,cli,...asig.map(a=>a.t)].map(p=>Y(p.lat));
+  const w=Math.min(1000,Math.max(260,(Math.max(...xs)-Math.min(...xs))*1.5,(Math.max(...ys)-Math.min(...ys))*1.5/.746));vb.w=w;vb.h=w*.746;vb.x=(Math.max(...xs)+Math.min(...xs))/2-w/2;vb.y=(Math.max(...ys)+Math.min(...ys))/2-vb.h/2;
+  drawMap();renderOrder(o);return o;
 }
 
-// Fallback without AI: keyword matcher
-const PLACES=[['ávila',40.66,-4.7],['segovia',40.95,-4.12],['soria',41.76,-2.46],['madrid',40.42,-3.7],['candeleda',40.16,-5.24],['valladolid',41.65,-4.72],['burgos',42.34,-3.7],['león',42.6,-5.57],['cuenca',40.07,-2.13],['pamplona',42.81,-1.65],['lugo',43.01,-7.56],['zaragoza',41.65,-0.88],['sevilla',37.39,-5.98],['barcelona',41.39,2.17],['valencia',39.47,-0.38],['salamanca',40.97,-5.66],['toledo',39.86,-4.02]];
+// Demo mode without AI: problem keywords → products → nearest workshops
+const PLACES=CITY.map(c=>[c[0].toLowerCase(),c[1],c[2]]).concat([['barcelona',41.39,2.17],['picos',43.2,-4.85],['navarra',42.81,-1.65],['gredos',40.25,-5.1]]);
 function localPlan(q){
-  const s=q.toLowerCase();const pl=PLACES.find(p=>s.includes(p[0]))||PLACES[3];
-  const tipo=/ayunt|ayto|municip|parque|plaza/.test(s)?'publico':/arquitect|paisaj|estudio|obra/.test(s)?'profesional':/rural|albergue|hotel|camping/.test(s)?'turismo':'particular';
-  const key=Object.keys(PRECIO).find(k=>s.includes(k.replace(/s$/,'')))||'mueble';
-  const n=+(s.match(/(\d+)\s*(banco|mesa|jardiner|pérgol|valla|m2|m²|metro)/)||[])[1]||(key==='tarima'?40:key==='valla'?60:1);
-  const hace={banco:'bancos',mesa:'mesas',jardinera:'jardineras',tarima:'tarimas',valla:'vallas','pérgola':'pérgolas','juego infantil':'juegos infantiles',mueble:'muebles a medida',porche:'porches'}[key];
-  const cli={nombre:(tipo==='publico'?'Ayuntamiento de ':'Cliente en ')+pl[0][0].toUpperCase()+pl[0].slice(1),tipo,lat:pl[1],lon:pl[2]};
-  const ts=near(TALL,cli,t=>t.hace.includes(hace)).slice(0,n>8?2:1);
-  const tot=PRECIO[key]*n;
-  return {cliente:cli,pieza:`${n} × ${key}`,asignaciones:ts.map((t,i)=>({taller_id:t.id,tarea:ts.length>1?`${i?'segunda':'primera'} mitad`:'fabricación completa',importe:tot/ts.length})),plazo_dias:n>8?28:21,volumen_m3:tot/1500,respuesta:`He repartido ${n} × ${key} entre ${ts.map(t=>t.n).join(' y ')}, los talleres certificados más cercanos.`};
+  const s=q.toLowerCase();const pl=PLACES.find(p=>s.includes(p[0]))||PLACES.find(p=>p[0]==='madrid');
+  const tipo=/ayunt|ayto|municip|pueblo|plaza|colegio|escuela|diputaci/.test(s)?'publico':/arquitect|paisaj|estudio|constructor|obra/.test(s)?'profesional':/rural|albergue|hotel|camping|turis/.test(s)?'turismo':'particular';
+  let keys=PK.filter(k=>PROD[k].kw.some(w=>s.includes(w)));if(!keys.length)keys=['mueble'];keys=keys.slice(0,3);
+  const cli={nombre:(tipo==='publico'&&!/colegio/.test(s)?'Ayuntamiento de ':'Cliente en ')+pl[0].replace(/^./,c=>c.toUpperCase()),tipo,lat:pl[1],lon:pl[2]};
+  const nums=[...s.matchAll(/(\d+)\s*(m²|m2|m\b|metros|[a-záéíóú]+)/g)];
+  const asig=[];let desc=[],vol=0;
+  keys.forEach(k=>{const P=PROD[k];const hit=nums.find(n=>P.kw.some(w=>n[2].startsWith(w.slice(0,4)))||(P.u!=='ud'&&/m/.test(n[2])));let n=hit?+hit[1]:({tarima:40,valla:80,pasarela:40,fachada:60,estructura:6,banco:10,mesa:6,jardinera:12,senal:8}[k]||1);
+    const t=near(TALL,cli,x=>x.hace.includes(k)&&!asig.some(a=>a.t===x))[0]||near(TALL,cli)[0];asig.push({taller_id:t.id,tarea:`${n} ${P.u} · ${P.n.toLowerCase()}`,importe:P.p*n});desc.push((P.u==='ud'&&n===1?`1 ${P.n.toLowerCase().replace(/s$/,'').replace(/(ione|ale)$/,m=>m)}`:`${n} ${P.u} de ${P.n.toLowerCase()}`));vol+=P.m3*n});
+  return {cliente:cli,pieza:desc.join(' + '),asignaciones:asig,plazo_dias:asig.length>1?35:21,volumen_m3:vol,respuesta:`Propuesta: ${desc.join(', ')}. Lo fabrican ${[...new Set(asig.map(a=>TALL.find(t=>t.id===a.taller_id).n))].join(' y ')}, los talleres certificados más cercanos que hacen cada pieza.`};
 }
 
-const CATALOG=JSON.stringify({talleres:TALL.map(t=>({id:t.id,n:t.n,lat:t.lat,lon:t.lon,hace:t.hace,capacidad_mes:t.cap})),aserraderos:ASERR.map(a=>({id:a.id,n:a.n,lat:a.lat,lon:a.lon,especies:a.esp})),montes:MONTES.map(m=>({id:m.id,n:m.n,lat:m.lat,lon:m.lon,especies:m.esp})),precios_orientativos_eur:PRECIO,comision_por_tipo:COM});
-const RULES=`Eres el asistente de Toca Monte, un marketplace que reparte pedidos de productos de madera local certificada PEFC entre talleres cercanos. Con el catálogo de abajo, convierte la petición del usuario en un pedido.
-Reglas: elige talleres que fabriquen ese producto y estén lo más cerca posible del cliente; si el pedido supera la capacidad mensual de un taller, repártelo entre 2 o 3 talleres; elige el aserradero que tenga la especie adecuada y esté cerca de los talleres, y el monte PEFC de esa especie más cercano al aserradero. Usa los precios orientativos. tipo de cliente: publico (ayuntamientos y sus obras), profesional (arquitectos, paisajistas, constructoras), turismo (casas rurales, albergues, hoteles rurales), particular. Da lat/lon reales del lugar del cliente en España.
-Responde SOLO con un JSON así: {"respuesta":"2-3 frases en español explicando el reparto","cliente":{"nombre":"","tipo":"publico|profesional|turismo|particular","lat":0,"lon":0},"pieza":"descripción corta con cantidad","especie":"","asignaciones":[{"taller_id":"T1","tarea":"qué hace ese taller","importe":0}],"aserradero_id":"A1","monte_id":"M1","volumen_m3":0,"plazo_dias":0}
-Si la petición no es un pedido de madera, devuelve el mismo JSON con "asignaciones":[] y explica en "respuesta" qué puede pedir.
+const CATALOG=JSON.stringify({productos:Object.fromEntries(PK.map(k=>[k,{nombre:PROD[k].n,unidad:PROD[k].u,precio_eur:PROD[k].p,m3_por_unidad:PROD[k].m3}])),talleres:TALL.map(t=>({id:t.id,lugar:t.lugar,lat:+t.lat.toFixed(2),lon:+t.lon.toFixed(2),hace:t.hace,cap:t.cap})),aserraderos:ASERR.map(a=>({id:a.id,lat:+a.lat.toFixed(2),lon:+a.lon.toFixed(2),especies:a.esp})),montes:MONTES.map(m=>({id:m.id,n:m.n,lat:m.lat,lon:m.lon,especies:m.esp}))});
+const RULES=`Eres el asistente de Toca Monte, un marketplace que resuelve necesidades con productos de madera local certificada PEFC y reparte cada pedido entre talleres cercanos. El usuario puede pedir un producto o describir un problema (sombra, un parque infantil, una terraza, un sendero...): propone la mejor solución en madera con los productos del catálogo (puede combinar varios), con cantidades razonables.
+Reglas: para cada producto elige el taller que lo fabrique más cercano al cliente; si la cantidad es grande, repártela entre 2 talleres. Elige el aserradero con la especie adecuada cerca de los talleres y el monte PEFC de esa especie más cercano al aserradero. Importe = precio × cantidad. tipo de cliente: publico (ayuntamientos, colegios públicos y sus obras), profesional (arquitectos, paisajistas, constructoras), turismo (casas rurales, albergues, hoteles rurales), particular. Da lat/lon reales del lugar del cliente en España.
+Responde SOLO con un JSON así: {"respuesta":"2-3 frases en español: la solución propuesta y por qué, y cómo se reparte","cliente":{"nombre":"","tipo":"publico|profesional|turismo|particular","lat":0,"lon":0},"pieza":"resumen corto de la solución con cantidades","asignaciones":[{"taller_id":"T1","tarea":"qué fabrica y cuánto","importe":0}],"aserradero_id":"A1","monte_id":"M1","volumen_m3":0,"plazo_dias":0}
+Si no es una necesidad que se resuelva con madera, devuelve "asignaciones":[] y explica en "respuesta" qué tipo de cosas puede pedir.
 CATÁLOGO: ${CATALOG}`;
 
 let sample=null;
-const say=(t,cls)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;return d};
+function say(t,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;return d}
 async function ask(q){
-  if(!q.trim())return;say(q,'me');$('q').value='';$('send').disabled=true;
-  const th=say('Buscando talleres, aserradero y monte…','bot think');
+  if(!q.trim())return;tab('A');say(q,'me');$('q').value='';$('send').disabled=true;
+  const th=say(sample?'Pensando la solución y buscando talleres…':'Buscando talleres, aserradero y monte…','bot think');
   let plan=null;
-  if(sample){try{plan=await sample.json([{role:'user',content:RULES},{role:'user',content:'Petición: '+q}],{cache:false})}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)){sample=null;$('mode').textContent='modo demo'}}}
+  if(sample){try{plan=await sample.json([{role:'user',content:RULES},{role:'user',content:'Petición: '+q}],{cache:false})}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)){sample=null;$('mode').textContent='· modo demo'}}}
   if(!plan||!Array.isArray(plan.asignaciones))plan=localPlan(q);
   th.remove();
-  if(!plan.asignaciones.length){say(String(plan.respuesta||'Cuéntame qué pieza necesitas y dónde.'),'bot');$('send').disabled=false;return}
+  if(!plan.asignaciones.length){say(String(plan.respuesta||'Cuéntame qué necesitas resolver y dónde.'),'bot');$('send').disabled=false;return}
   build(plan);say(String(plan.respuesta||'Pedido repartido.'),'bot');$('send').disabled=false;
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('q').value)}});
-const PRESETS=['El ayuntamiento de Soria quiere 40 bancos de pino para un parque','Casa rural en Candeleda: pérgola de castaño de 4×5 m','Paisajista en Madrid: 30 jardineras y 60 m² de tarima','Arquitecta en Pamplona: mesas de roble para un comedor escolar'];
-$('chips').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-i="${i}">${esc(p)}</button>`).join('');
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(PRESETS[+b.dataset.i])});
+const PRE=['Necesito dar sombra a la plaza del pueblo en Ávila','Casa rural en Candeleda: terraza de 40 m² con pérgola','Un pueblo de Soria quiere renovar el parque infantil','Paisajista en Madrid: 30 jardineras y 60 m² de tarima'];
+$('chips').innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}">${esc(p)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(PRE[+b.dataset.i])});
+$('solg').innerHTML=SOL.map((s,i)=>`<button class="solc" data-i="${i}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[s[2]]||''}</svg><b>${esc(s[0])}</b><span>${esc(s[1])}</span><em>Desde ${eur(PROD[s[2]].p)}/${PROD[s[2]].u} · Pedir</em></button>`).join('');
+$('solg').addEventListener('click',e=>{const b=e.target.closest('.solc');if(!b)return;$('plataforma').scrollIntoView({behavior:'smooth'});ask(SOL[+b.dataset.i][3])});
+
+function tab(w){const a=w==='A';$('tabA').setAttribute('aria-selected',a);$('tabE').setAttribute('aria-selected',!a);$('paneA').hidden=!a;$('paneE').hidden=a}
+$('tabA').onclick=()=>tab('A');$('tabE').onclick=()=>tab('E');
+$('prod').innerHTML+=PK.map(k=>`<option value="${k}">${esc(PROD[k].n)}</option>`).join('');
+function flist(){const L=ALL.filter(p=>visible(p)&&!dimmed(p)).sort((a,b)=>a.n.localeCompare(b.n,'es')).slice(0,60);$('flist').innerHTML=L.map(p=>`<button data-id="${p.id}"><i style="background:${COL[p.kind]}"></i>${esc(p.n)}</button>`).join('')||'<p class="empty">Nada coincide.</p>'}
+$('flist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=ALL.find(q=>q.id===b.dataset.id);focus(p);showPlace(p)});
+[['lyM','monte'],['lyA','aserradero'],['lyT','taller'],['lyC','cliente']].forEach(([id,k])=>$(id).onchange=e=>{layers[k]=e.target.checked;drawMap();flist()});
+$('prod').onchange=e=>{prodF=e.target.value;drawMap();flist()};
+$('find').oninput=e=>{query=e.target.value.trim().toLowerCase();drawMap();flist()};
 
 $('heroqr').innerHTML=qrSvg('Toca Monte · ficha del monte · ejemplo');
-stats();
-// start with one worked example so the page opens mid-use
+stats();flist();
 build(localPlan('El ayuntamiento de Segovia quiere 12 bancos de pino para un parque'));
-say('Ejemplo: el ayuntamiento de Segovia pide 12 bancos. Prueba tú con otro pedido.','bot');
-(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){}$('mode').textContent=sample?'IA activa':'modo demo'})();
+say('Ejemplo: el ayuntamiento de Segovia pide 12 bancos. Prueba con un pedido o con un problema.','bot');
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){}$('mode').textContent=sample?'· IA activa':'· modo demo'})();
 }
 
 </script>
