@@ -373,7 +373,7 @@ const PROD={
  juego:{n:'Parques infantiles',u:'ud',p:3200,m3:1.2,kw:['juego','infantil','niños','niñas','columpio','tobogán','parque infantil']},
  mueble:{n:'Muebles a medida',u:'ud',p:900,m3:.3,kw:['mueble','armario','estantería','cocina','cama','muebles']},
  porche:{n:'Porches',u:'ud',p:4200,m3:2.2,kw:['porche','entrada','cubierta']},
- pasarela:{n:'Pasarelas y miradores',u:'m',p:650,m3:.15,kw:['pasarela','mirador','sendero','río','humedal','ruta']},
+ pasarela:{n:'Pasarelas y miradores',u:'m',p:650,m3:.15,kw:['pasarela','mirador','sendero','humedal','ruta']},
  caseta:{n:'Casetas y refugios',u:'ud',p:7500,m3:4,kw:['caseta','refugio','almacén','cobertizo','aula','cabaña']},
  senal:{n:'Señalética',u:'ud',p:180,m3:.03,kw:['cartel','señal','señalética','panel','indicador']},
  fachada:{n:'Revestimientos de fachada',u:'m²',p:70,m3:.025,kw:['fachada','pared']},
@@ -590,7 +590,8 @@ const qty=(k,n)=>PROD[k].u==='ud'?(n===1?'1 '+(ONE[k]||PROD[k].n.toLowerCase()):
 function localPlan(q){
   const s=q.toLowerCase();const pl=PLACES.find(p=>s.includes(p[0]))||PLACES.find(p=>p[0]==='madrid');
   const tipo=/ayunt|ayto|municip|pueblo|plaza|colegio|escuela|diputaci|câmara|camara|concelho/.test(s)?'publico':/arquitect|paisaj|estudio|constructor|obra/.test(s)?'profesional':/rural|albergue|hotel|camping|turis/.test(s)?'turismo':'particular';
-  let keys=PK.filter(k=>PROD[k].kw.some(w=>s.includes(w)));if(!keys.length)keys=['mueble'];keys=keys.slice(0,3);
+  let keys=PK.filter(k=>PROD[k].kw.some(w=>s.includes(w)));keys=keys.slice(0,3);
+  if(!keys.length)return {asignaciones:[],respuesta:/leña|biomasa|pellet|astilla/.test(s)?'La leña y la biomasa no están en el catálogo: trabajamos piezas fabricadas por talleres (mobiliario, pérgolas, tarimas, vallas, estructuras, corcho…). ¿Necesitas alguna de estas?':'Cuéntame qué quieres resolver y dónde, por ejemplo: «sombra para la plaza de mi pueblo en Ávila» o «20 bancos para un parque en Soria».'};
   const isPT=PT.has(CITY.find(c=>c[0].toLowerCase()===pl[0])?.[0]);const cli={nombre:(tipo==='publico'&&!/colegio/.test(s)?(isPT?'Câmara Municipal de ':'Ayuntamiento de '):'Cliente en ')+pl[0].replace(/^./,c=>c.toUpperCase()),tipo,lat:pl[1],lon:pl[2]};
   const nums=[...s.matchAll(/(\d+)\s*(m²|m2|m\b|metros|[a-záéíóú]+)/g)];
   const asig=[];let desc=[],vol=0;
