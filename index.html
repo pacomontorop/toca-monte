@@ -161,6 +161,10 @@ section[id]{scroll-margin-top:72px}
 .track div.on::before{background:var(--amber)}
 .track div.on::after{background:var(--amber)}
 .act{width:100%;margin-top:12px}
+.pend{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-weight:600;color:var(--soft)}
+.story{margin:14px 0 6px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--sage) 12%,transparent);border-left:3px solid var(--sage);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.story b{font-size:13px;color:var(--sage)}
+.team-box{margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tags span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 /* map v4 */
@@ -202,6 +206,14 @@ section[id]{scroll-margin-top:72px}
 .ctry{font:500 14px Oswald,sans-serif;fill:var(--soft);opacity:.55}
 @media(max-width:640px){.app{grid-template-rows:440px auto auto}.mctl.legend{bottom:44px;left:8px;max-width:calc(100% - 16px)}.lg{min-width:0;grid-template-columns:16px auto;padding:4px 6px}.lg b{display:none}.hint{display:none}.mctl.scale{bottom:8px;right:8px}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.val{background:var(--panel)}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.vgrid div{border-top:3px solid var(--sage);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.vgrid b{font:700 clamp(30px,3.4vw,44px)/1 Oswald,sans-serif;color:var(--ink)}
+.vgrid span{color:var(--soft);font-size:15px}
+.vgrid em{font-style:normal;color:var(--sage);font-weight:700}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 /* impact + team */
 .imp{background:var(--panel)}
 .imp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -232,7 +244,7 @@ footer b{color:var(--cream)}
   <div>
     <p class="slogan">Si no lo tocas, arde.</p>
     <h1>Madera de tu comarca. <span>Con la historia de su monte.</span></h1>
-    <p>Pides un banco, una pérgola o un mueble a medida. Lo fabrican talleres certificados PEFC cerca de ti, y cada pieza lleva un QR que cuenta de qué monte viene y por qué cortarlo fue bueno para él.</p>
+    <p>Mucha gente cree que cortar un árbol es destruir el monte. En España el problema es el contrario: el abandono. Por eso cada banco, pérgola o mueble que pides lo fabrica un taller certificado PEFC cerca de ti y lleva un QR que cuenta de qué monte viene y por qué cortarlo fue bueno para él.</p>
     <div class="cta"><a class="btn p" href="#plataforma">Pedir con el asistente</a><a class="btn g" href="#como">Cómo funciona</a></div>
   </div>
   <div class="card" aria-label="Ejemplo de ficha del monte">
@@ -264,7 +276,7 @@ footer b{color:var(--cream)}
 
 <section class="band sol" id="soluciones"><div class="in">
   <h2>Cuéntanos el problema. Te damos la solución en madera.</h2>
-  <p class="lead">No hace falta saber qué pedir. Elige una situación o descríbela con tus palabras y el asistente te propone la pieza, el taller y el monte.</p>
+  <p class="lead">No hace falta saber qué pedir. Elige una situación o descríbela con tus palabras: el asistente te propone la pieza, el taller y el monte, y cada solución da trabajo a un monte gestionado.</p>
   <div class="solg" id="solg"></div>
 </div></section>
 
@@ -279,9 +291,20 @@ footer b{color:var(--cream)}
   </div>
 </div></section>
 
+<section class="band val" id="validacion"><div class="in">
+  <h2>Lo que nos han dicho</h2>
+  <p class="lead">Antes de construir, preguntamos. Encuesta de diciembre de 2026 a alojamientos rurales y particulares con finca (7 respuestas válidas) y conversaciones con el sector. Es una señal, no una prueba: la validación sigue con entrevistas en persona.</p>
+  <div class="vgrid">
+    <div><b>6 de 7</b><span>creen que cortar en un monte gestionado <em>ayuda</em> al monte. Quien vive junto al monte lo sabe; el reto es que lo entienda la ciudad.</span></div>
+    <div><b>4 de 7</b><span>usarían probablemente el servicio. Lo que más cuesta: encontrar quién lo haga a medida y saber de dónde viene la madera.</span></div>
+    <div><b>6 de 7</b><span>compran leña o biomasa cada año: una puerta de entrada al turismo rural que estudiamos añadir.</span></div>
+    <div><b>Profesionales</b><span>Un marketplace nacional de madera nos dice que la certificada la piden sobre todo profesionales, cuando la exige el proyecto o la licitación.</span></div>
+  </div>
+</div></section>
+
 <section class="band" id="plataforma"><div class="in">
   <div class="app-head">
-    <div><h2>La plataforma</h2><p class="lead">Pregunta al asistente o explora la red de España y Portugal en el mapa. Todo es interactivo; los datos son de ejemplo.</p></div>
+    <div><h2>La plataforma</h2><p class="lead">Cada pedido cuenta el monte: la pieza viaja con la historia de su gestión. Pregunta al asistente o explora la red de España y Portugal en el mapa. Los datos son de ejemplo.</p></div>
     <div class="stats" id="stats"></div>
   </div>
   <div class="app">
@@ -329,7 +352,7 @@ footer b{color:var(--cream)}
     <div><b id="i1">0</b><span>pedidos con ficha del monte</span></div>
     <div><b id="i2">0 t</b><span>de CO₂ guardado en la madera</span></div>
     <div><b id="i3">0 km</b><span>de media del monte al cliente</span></div>
-    <div><b id="i4">0 €</b><span>para talleres locales</span></div>
+    <div><b id="i4">0</b><span>talleres locales con trabajo</span></div>
   </div>
 </div></section>
 
@@ -363,22 +386,23 @@ const eur=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'})+' €'
 const $=id=>document.getElementById(id);
 
 // Catalogue: what can be made, unit price, and the problems it solves
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ñ/g,'n');
 const PROD={
- banco:{n:'Bancos',u:'ud',p:450,m3:.12,kw:['banco','sentar','descanso','asiento']},
- mesa:{n:'Mesas de merendero',u:'ud',p:650,m3:.25,kw:['mesa','merendero','picnic','comer']},
- pergola:{n:'Pérgolas',u:'ud',p:2800,m3:1.6,kw:['pérgola','pergola','sombra','sol','calor','toldo']},
- tarima:{n:'Tarimas y terrazas',u:'m²',p:85,m3:.03,kw:['tarima','terraza','suelo','deck','tablado']},
- valla:{n:'Vallas y cercados',u:'m',p:60,m3:.02,kw:['valla','cerca','cercado','cerrar','vallado','ganado']},
- jardinera:{n:'Jardineras y huertos',u:'ud',p:220,m3:.08,kw:['jardinera','huerto','plantas','macetero']},
- juego:{n:'Parques infantiles',u:'ud',p:3200,m3:1.2,kw:['juego','infantil','niños','niñas','columpio','tobogán','parque infantil']},
- mueble:{n:'Muebles a medida',u:'ud',p:900,m3:.3,kw:['mueble','armario','estantería','cocina','cama','muebles']},
- porche:{n:'Porches',u:'ud',p:4200,m3:2.2,kw:['porche','entrada','cubierta']},
- pasarela:{n:'Pasarelas y miradores',u:'m',p:650,m3:.15,kw:['pasarela','mirador','sendero','humedal','ruta']},
- caseta:{n:'Casetas y refugios',u:'ud',p:7500,m3:4,kw:['caseta','refugio','almacén','cobertizo','aula','cabaña']},
- senal:{n:'Señalética',u:'ud',p:180,m3:.03,kw:['cartel','señal','señalética','panel','indicador']},
- fachada:{n:'Revestimientos de fachada',u:'m²',p:70,m3:.025,kw:['fachada','pared']},
- corcho:{n:'Corcho y aislamiento',u:'m²',p:45,m3:.04,kw:['corcho','aislar','aislamiento','acústic','térmic']},
- estructura:{n:'Vigas y estructuras',u:'m³',p:1100,m3:1,kw:['viga','estructura','tejado','forjado','cubierta de madera']},
+ banco:{n:'Bancos',u:'ud',p:450,m3:.12,kw:['banco','bancada','sentar','descanso','asiento']},
+ mesa:{n:'Mesas de merendero',u:'ud',p:650,m3:.25,kw:['mesa','merendero','picnic','comer','area recreativa','zona de descanso']},
+ pergola:{n:'Pérgolas',u:'ud',p:2800,m3:1.6,kw:['pergola','sombra','sol ','calor','toldo','cenador','glorieta','quiosco','marquesina']},
+ tarima:{n:'Tarimas y terrazas',u:'m²',p:85,m3:.03,kw:['tarima','terraza','suelo','deck','tablado','parquet','entarimado','escenario']},
+ valla:{n:'Vallas y cercados',u:'m',p:60,m3:.02,kw:['valla','cerca','cercado','cerrar','vallado','ganado','empalizada','cerramiento','barandilla','talanquera']},
+ jardinera:{n:'Jardineras y huertos',u:'ud',p:220,m3:.08,kw:['jardinera','huerto','plantas','macetero','compostador','bancal','arriate']},
+ juego:{n:'Parques infantiles',u:'ud',p:3200,m3:1.2,kw:['juego','infantil','ninos','ninas','columpio','tobogan','parque de bolas','zona infantil','balancin']},
+ mueble:{n:'Muebles a medida',u:'ud',p:900,m3:.3,kw:['mueble','armario','estanteria','cocina','cama','silla','sofa','escritorio','biblioteca','puerta','ventana','escalera','encimera','mostrador','barra de bar','interiores','interiorismo']},
+ porche:{n:'Porches',u:'ud',p:4200,m3:2.2,kw:['porche','soportal','entrada cubierta','tejadillo']},
+ pasarela:{n:'Pasarelas y miradores',u:'m',p:650,m3:.15,kw:['pasarela','mirador','sendero','humedal','puente','observatorio','pantalan','embarcadero','ruta']},
+ caseta:{n:'Casetas y refugios',u:'ud',p:7500,m3:4,kw:['caseta','refugio','almacen','cobertizo','aula','cabana','bungalow','gallinero','leñero','lenero','garita','casita']},
+ senal:{n:'Señalética',u:'ud',p:180,m3:.03,kw:['cartel','senal','senaletica','panel','indicador','poste','hito']},
+ fachada:{n:'Revestimientos de fachada',u:'m²',p:70,m3:.025,kw:['fachada','pared','revestir','celosia','lamas']},
+ corcho:{n:'Corcho y aislamiento',u:'m²',p:45,m3:.04,kw:['corcho','aislar','aislamiento','acustic','termic']},
+ estructura:{n:'Vigas y estructuras',u:'m³',p:1100,m3:1,kw:['viga','estructura','tejado','forjado','cubierta','cercha','pilar','entramado','casa de madera','clt']},
 };
 const PK=Object.keys(PROD);
 const SOL=[
@@ -418,7 +442,38 @@ const MONTES=[
  ['Floresta · Serra da Lousã',40.1,-8.2,['pinheiro-bravo','castanheiro','carvalho'],'Montes de baldío gestionados por las comunidades.'],
  ['Montado · Alentejo',38.6,-8.0,['sobreiro','azinheira'],'Montado de alcornoque: Portugal es el primer productor mundial de corcho.'],
  ['Floresta · Trás-os-Montes',41.6,-7.0,['castanheiro','carvalho','pinheiro-bravo'],'Soutos de castaño que dan castaña y madera.'],
-].map((m,i)=>({id:'M'+(i+1),kind:'monte',n:m[0],lat:m[1],lon:m[2],esp:m[3],dato:m[4],pais:i>=14?'Portugal':'España'}));
+ ['Pinar · Sierra de Guadarrama',40.8,-3.95,['pino silvestre'],'Pinar de montaña ordenado; la madera paga los tratamientos contra incendios.','E'],
+ ['Pinar · Tierra de Pinares',41.35,-4.55,['pino negral','pino piñonero'],'Pinares de llanura que dan resina, piña y madera.','E'],
+ ['Pinar · Quintanar de la Sierra',41.98,-3.05,['pino silvestre'],'Monte comunal que reparte su renta entre los vecinos.','E'],
+ ['Hayedo · Cantabria',43.1,-4.3,['haya','roble'],'Cortas por bosquetes que imitan la regeneración natural.','E'],
+ ['Robledal · Álava',42.85,-2.9,['roble','haya'],'Robledal recuperado con claras y podas de formación.','E'],
+ ['Pinar · Cameros',42.15,-2.65,['pino silvestre','haya'],'Montes de la sierra que fijan población.','E'],
+ ['Hayedo · Pirineo navarro',42.98,-1.15,['haya','abeto'],'Bosque mixto con cortas selectivas por pie.','E'],
+ ['Abetal · Pirineo de Lleida',42.55,1.0,['abeto','pino negro'],'Montes de alta montaña que frenan aludes y erosión.','E'],
+ ['Pinar · Girona',42.05,2.6,['pino insigne','alcornoque'],'Bosques privados agrupados para certificarse juntos.','E'],
+ ['Pinar · Gúdar-Javalambre',40.3,-.75,['pino silvestre','pino laricio'],'Montes públicos que sostienen empleo rural.','E'],
+ ['Pinar · Penyagolosa',40.2,-.35,['pino laricio','pino carrasco'],'Pinares del interior castellonense gestionados contra el fuego.','E'],
+ ['Pinar · Serranía de Valencia',39.65,-1.0,['pino carrasco','pino rodeno'],'Se reduce combustible para cortar la continuidad del fuego.','E'],
+ ['Pinar · Albarracín',40.45,-1.5,['pino rodeno','pino silvestre'],'Pinar de rodeno que también da resina.','E'],
+ ['Pinar · Sierra de Segura',38.1,-2.6,['pino laricio','pino carrasco'],'Pinares de sierra con madera de gran calidad.','E'],
+ ['Pinar · Sierra de Gata',40.25,-6.6,['pino negral','castaño'],'Montes recuperados tras incendios con gestión activa.','E'],
+ ['Castañar · Sierra de Francia',40.5,-6.05,['castaño','roble'],'Castaños en turnos cortos que dan madera y fruto.','E'],
+ ['Castañar · El Bierzo',42.6,-6.8,['castaño','pino negral'],'Soutos centenarios que vuelven a dar madera.','E'],
+ ['Pinar · Sanabria',42.05,-6.6,['pino silvestre','roble'],'Repoblaciones que hoy dan madera y protegen el suelo.','E'],
+ ['Robledal · Montes de Toledo',39.5,-4.4,['roble','encina'],'Montes privados con aprovechamiento ordenado.','E'],
+ ['Alcornocal · Cádiz',36.5,-5.6,['alcornoque'],'El corcho se saca cada 9 años sin cortar el árbol.','E'],
+ ['Pinar · Sierra Bermeja',36.55,-5.15,['pino resinero'],'Pinares de montaña restaurados tras grandes incendios.','E'],
+ ['Pinar · Serra de Tramuntana',39.75,2.75,['pino carrasco','encina'],'Bosques de montaña que se limpian para evitar el fuego.','E'],
+ ['Pinar · Ourense',42.2,-7.6,['pino negral','castaño','roble'],'Montes vecinales gestionados por las comunidades.','E'],
+ ['Pinar · Pontevedra',42.45,-8.4,['pino marítimo','eucalipto'],'Montes vecinales con alta productividad.','E'],
+ ['Eucaliptal · A Mariña',43.55,-7.5,['eucalipto','pino radiata'],'Plantaciones certificadas que abastecen a la industria.','E'],
+ ['Pinhal · Oeste',39.35,-9.1,['pinheiro-bravo','pinheiro-manso'],'Pinares litorales que protegen la costa.','P'],
+ ['Floresta · Beira Litoral',40.6,-8.5,['eucalipto','pinheiro-bravo'],'Montes privados agrupados para gestionarse juntos.','P'],
+ ['Montado · Ribatejo',39.1,-8.4,['sobreiro','pinheiro-manso'],'Montado de alcornoque y piñonero.','P'],
+ ['Floresta · Serra de Monchique',37.3,-8.55,['sobreiro','eucalipto','castanheiro'],'Sierra restaurada tras incendios con gestión activa.','P'],
+ ['Floresta · Minho',41.85,-8.45,['carvalho','pinheiro-bravo','castanheiro'],'Bosques del norte gestionados por baldíos.','P'],
+ ['Soutos · Beira Interior',40.45,-7.25,['castanheiro','pinheiro-bravo'],'Castaños que dan castaña y madera.','P'],
+].map((m,i)=>({id:'M'+(i+1),kind:'monte',n:m[0],lat:m[1],lon:m[2],esp:m[3],dato:m[4],pais:m[5]?(m[5]==='P'?'Portugal':'España'):(i>=14?'Portugal':'España')}));
 const ASERR=MONTES.map((m,i)=>({id:'A'+(i+1),kind:'aserradero',n:(m.pais==='Portugal'?'Serração · ':'Aserradero · ')+m.n.split('·')[1].trim(),lat:m.lat-.12,lon:m.lon+.15,esp:m.esp,pais:m.pais}));
 const CLI=[['Ayto. de Ávila','publico',40.66,-4.7],['Estudio de paisajismo · Madrid','profesional',40.45,-3.68],['Casa rural · Candeleda','turismo',40.17,-5.22],['Ayto. de Soria','publico',41.76,-2.46],['Arquitecta · Valladolid','profesional',41.65,-4.72],['Albergue · Picos de Europa','turismo',43.2,-4.85],['Ayto. de Cuenca','publico',40.07,-2.13],['Paisajista · Zaragoza','profesional',41.65,-.88],['Hotel rural · Teruel','turismo',40.34,-1.11],['Ayto. de Lugo','publico',43.01,-7.56],['Constructora · Barcelona','profesional',41.4,2.15],['Ayto. de Granada','publico',37.18,-3.6],['Camping · Cazorla','turismo',37.91,-3.0],['Arquitecto · Sevilla','profesional',37.39,-5.98],['Ayto. de Bilbao','publico',43.26,-2.93],['Casa rural · Sierra de Gata','turismo',40.2,-6.6],['Câmara Municipal · Évora','publico',38.57,-7.91],['Arquiteto · Porto','profesional',41.16,-8.63],['Turismo rural · Douro','turismo',41.16,-7.79],['Câmara Municipal · Coimbra','publico',40.21,-8.43],['Paisagista · Lisboa','profesional',38.74,-9.15],['Hotel rural · Gerês','turismo',41.73,-8.16]].map((c,i)=>({id:'C'+(i+1),kind:'cliente',n:c[0],tipo:c[1],lat:c[2],lon:c[3]}));
 const COM={publico:.08,profesional:.12,turismo:.20,particular:.20};
@@ -436,8 +491,9 @@ const layers={monte:true,aserradero:true,taller:true,cliente:true};let prodF='',
 
 function stats(){
   const gmv=orders.reduce((s,o)=>s+o.total,0),com=orders.reduce((s,o)=>s+o.comision,0),co2=orders.reduce((s,o)=>s+o.co2,0),kmm=orders.length?orders.reduce((s,o)=>s+o.kmTotal,0)/orders.length:0;
-  $('i1').textContent=orders.length;$('i2').textContent=co2.toFixed(1).replace('.',',')+' t';$('i3').textContent=Math.round(kmm)+' km';$('i4').textContent=eur(gmv-com);
-  $('stats').innerHTML=[[TALL.length,'talleres'],[MONTES.length,'montes PEFC'],[orders.length,'pedidos'],[eur(gmv),'en pedidos'],[eur(com),'comisión']].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  $('i1').textContent=orders.length;$('i2').textContent=co2.toFixed(1).replace('.',',')+' t';$('i3').textContent=Math.round(kmm)+' km';
+  const tl=new Set(orders.flatMap(o=>o.asig.map(a=>a.t.id))).size;$('i4').textContent=tl;
+  $('stats').innerHTML=[[TALL.length,'talleres'],[MONTES.length,'montes PEFC'],[orders.length,'pedidos']].concat(TEAM()?[[eur(gmv),'en pedidos'],[eur(com),'comisión']]:[]).map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
   $('netc').textContent=`· ${TALL.length} talleres · ${MONTES.length} montes`;
 }
 const visible=p=>layers[p.kind]&&(!query||(p.n+' '+(p.esp||[]).join(' ')+' '+(p.hace||[]).map(k=>PROD[k].n).join(' ')).toLowerCase().includes(query));
@@ -537,35 +593,35 @@ function showPlace(p){
   }else if(p.kind==='aserradero'){
     h+=`<div class="k">Especies</div><div class="tags">${p.esp.map(e=>`<span>${esc(e)}</span>`).join('')}</div><div class="k">Sirve a</div>${near(TALL,p).slice(0,5).map(t=>`<div class="row"><span>${esc(t.n)}</span><span>${Math.round(km(p,t))} km</span></div>`).join('')}`;
   }else{
-    h+=`<div class="row"><span>Tipo</span><span>${TIPO[p.tipo]}</span></div><div class="row"><span>Comisión</span><span>${Math.round(COM[p.tipo]*100)} %</span></div><div class="k">Talleres más cercanos</div>${near(TALL,p).slice(0,4).map(t=>`<div class="row"><span>${esc(t.n)}</span><span>${Math.round(km(p,t))} km</span></div>`).join('')}<button class="go act" id="pa">Hacer un pedido para este cliente</button>`;
+    h+=`<div class="row"><span>Tipo</span><span>${TIPO[p.tipo]}</span></div>${TEAM()?`<div class="row"><span>Comisión (interna)</span><span>${Math.round(COM[p.tipo]*100)} %</span></div>`:''}<div class="k">Talleres más cercanos</div>${near(TALL,p).slice(0,4).map(t=>`<div class="row"><span>${esc(t.n)}</span><span>${Math.round(km(p,t))} km</span></div>`).join('')}<button class="go act" id="pa">Hacer un pedido para este cliente</button>`;
   }
   h+=`<p class="note">Datos de ejemplo.</p>`;
   $('order').innerHTML=h;$('pn').textContent=p.n;if($('pd'))$('pd').textContent=p.dato;
   if($('pa'))$('pa').onclick=()=>{tab('A');$('q').value=p.kind==='taller'?`Quiero ${PROD[p.hace[0]].n.toLowerCase()} del ${p.n.toLowerCase()} para `:`${p.n}: necesitamos `;$('q').focus()};
 }
 
-const STEPS=['Presupuesto','Aceptado','En fabricación','Entregado'];
+const STEPS=['Solicitud','Presupuesto','Aceptado','Fabricación','Entregado'];
+const TEAM=()=>/equipo/.test(location.hash);
 function renderOrder(o){
   selected=null;$('rtitle').textContent='Pedido';$('oid').textContent=o.id;
-  const steps=[['var(--sage)',o.monte.n,'monte PEFC'],['var(--wood)',o.aserradero.n,Math.round(km(o.monte,o.aserradero))+' km']].concat(o.asig.map(a=>['var(--ink)',a.t.n+' · '+a.tarea,eur(a.importe)])).concat([['var(--amber)',o.cliente.nombre,TIPO[o.cliente.tipo]]]);
-  const nx=['Aceptar presupuesto','Pasar a fabricación','Marcar como entregado',''][o.estado];
+  const steps=[['var(--sage)',o.monte.n,'monte PEFC'],['var(--wood)',o.aserradero.n,Math.round(km(o.monte,o.aserradero))+' km']].concat(o.asig.map(a=>['var(--ink)',a.t.n,a.tarea])).concat([['var(--amber)',o.cliente.nombre,'entrega']]);
+  const nx=['Simular presupuesto recibido','Aceptar presupuesto','Pasar a fabricación','Marcar como entregado',''][o.estado];
+  const note=['Un solo interlocutor: te enviamos el presupuesto cerrado en 48 horas.','Precio final por pieza terminada y entregada. El pago queda custodiado hasta la entrega.','Pedido confirmado con los talleres.','Simulación del seguimiento del pedido.',''][o.estado];
   $('order').innerHTML=`<div class="k" style="margin-top:0">Solución</div><div style="font-size:17px;font-weight:700" id="opz"></div>
    <div class="track">${STEPS.map((s,i)=>`<div class="${i<=o.estado?'on':''}">${s}</div>`).join('')}</div>
-   <div class="big" style="margin-top:8px">${eur(o.total)}</div>
-   <div class="k">Recorrido de la madera</div>
+   ${o.estado>=1?`<div class="k">Precio final</div><div class="big">${eur(o.total)}</div>`:`<div class="pend">Presupuesto en preparación · respuesta en 48 h</div>`}
+   <div class="k">Quién lo hace y de dónde sale la madera</div>
    ${steps.map(s=>`<div class="st"><span class="dot" style="background:${s[0]}"></span><span>${esc(s[1])}</span><span>${esc(s[2])}</span></div>`).join('')}
-   <div class="k">Cuentas</div>
-   <div class="row"><span>Paga el cliente</span><span>${eur(o.total)}</span></div>
-   <div class="row"><span>Comisión Toca Monte (${Math.round(COM[o.cliente.tipo]*100)} %)</span><span>${eur(o.comision)}</span></div>
-   <div class="row"><span>Para los talleres</span><span>${eur(o.total-o.comision)}</span></div>
-   <div class="row"><span>Madera local (monte → cliente)</span><span>${Math.round(o.kmTotal)} km</span></div>
+   <div class="story"><b>Lo que contará esta pieza</b><span id="ostory"></span></div>
+   <div class="row"><span>Madera local (monte → entrega)</span><span>${Math.round(o.kmTotal)} km</span></div>
    <div class="row"><span>CO₂ guardado en la madera</span><span>${o.co2.toFixed(1).replace('.',',')} t</span></div>
    <div class="row"><span>Plazo estimado</span><span>${esc(o.plazo)} días</span></div>
-   ${nx?`<button class="go act" id="adv">${nx}</button><p class="note">${o.estado===0?'El pago queda custodiado hasta la entrega.':'Simulación del seguimiento del pedido.'}</p>`:''}
-   ${o.estado===3?`<div class="qr"><div>${qrSvg('Toca Monte · '+o.id+' · '+o.monte.n)}</div><div><b>Ficha del monte</b><br><span id="odato"></span></div></div>`:''}
+   ${nx?`<button class="go act" id="adv">${nx}</button><p class="note">${note}</p>`:''}
+   ${o.estado===4?`<div class="qr"><div>${qrSvg('Toca Monte · '+o.id+' · '+o.monte.n)}</div><div><b>Ficha del monte</b><br><span id="odato"></span></div></div>`:''}
+   ${TEAM()?`<div class="team-box"><div class="k" style="margin-top:0">Vista equipo · interna</div><div class="row"><span>Paga el cliente</span><span>${eur(o.total)}</span></div><div class="row"><span>Comisión (${Math.round(COM[o.cliente.tipo]*100)} %, ${TIPO[o.cliente.tipo].toLowerCase()})</span><span>${eur(o.comision)}</span></div><div class="row"><span>Para los talleres</span><span>${eur(o.total-o.comision)}</span></div></div>`:''}
    <p class="note">Prototipo con datos de ejemplo.</p>`;
-  $('opz').textContent=o.pieza;if($('odato'))$('odato').textContent=o.monte.n+'. '+o.monte.dato;
-  if($('adv'))$('adv').onclick=()=>{o.estado++;renderOrder(o);if(o.estado===3)say('Pedido '+o.id+' entregado. La ficha del monte ya está en el QR de cada pieza.','bot')};
+  $('opz').textContent=o.pieza;$('ostory').textContent=o.monte.n+'. '+o.monte.dato+' Comprar esta madera ayuda a que el monte siga gestionado y no se abandone.';if($('odato'))$('odato').textContent=o.monte.n+'. '+o.monte.dato;
+  if($('adv'))$('adv').onclick=()=>{o.estado++;renderOrder(o);stats();if(o.estado===1)say('Tu presupuesto para el pedido '+o.id+' está listo: '+eur(o.total)+', precio final.','bot');if(o.estado===4)say('Pedido '+o.id+' entregado. La ficha del monte ya está en el QR de cada pieza.','bot')};
 }
 
 function build(plan){
@@ -584,30 +640,34 @@ function build(plan){
 }
 
 // Demo mode without AI: problem keywords → products → nearest workshops
-const PLACES=CITY.map(c=>[c[0].toLowerCase(),c[1],c[2]]).concat([['lisbon',38.72,-9.14],['oporto',41.15,-8.61],['picos',43.2,-4.85],['navarra',42.81,-1.65],['gredos',40.25,-5.1],['alentejo',38.57,-7.91],['douro',41.16,-7.79],['galicia',42.88,-8.54],['asturias',43.36,-5.85]]);
-const ONE={banco:'banco',mesa:'mesa de merendero',pergola:'pérgola',jardinera:'jardinera',juego:'parque infantil',mueble:'mueble a medida',porche:'porche',caseta:'caseta o refugio',senal:'señal'};
+const PLACES=CITY.map(c=>[c[0],c[1],c[2]]).concat([['Lisbon',38.72,-9.14],['Oporto',41.15,-8.61],['Picos de Europa',43.2,-4.85],['Navarra',42.81,-1.65],['Gredos',40.25,-5.1],['Alentejo',38.57,-7.91],['Douro',41.16,-7.79],['Galicia',42.88,-8.54],['Asturias',43.36,-5.85],['Cantabria',43.3,-4.0],['País Vasco',43.0,-2.6],['Euskadi',43.0,-2.6],['La Rioja',42.3,-2.5],['Aragón',41.65,-.88],['Cataluña',41.8,1.8],['Castilla y León',41.65,-4.72],['Castilla-La Mancha',39.5,-3.0],['Extremadura',39.2,-6.2],['Andalucía',37.4,-4.8],['Comunidad Valenciana',39.47,-.38],['Mallorca',39.6,2.9],['Menorca',39.95,4.05],['Ibiza',38.98,1.43],['Santiago de Compostela',42.88,-8.54],['Vigo',42.24,-8.72],['Gijón',43.54,-5.66],['Arenas de San Pedro',40.21,-5.09],['El Barco de Ávila',40.36,-5.52],['Piedrahíta',40.46,-5.33],['Sepúlveda',41.3,-3.75],['Pedraza',41.13,-3.81],['Riaza',41.28,-3.48],['Ayllón',41.42,-3.37],['Cercedilla',40.74,-4.06],['Navacerrada',40.73,-4.01],['La Granja',40.9,-4.0],['Valsaín',40.86,-4.02],['Rascafría',40.9,-3.88],['Sigüenza',41.07,-2.64],['Albarracín',40.41,-1.44],['Jaca',42.57,-.55],['Benasque',42.6,.52],['Potes',43.15,-4.62],['Cangas de Onís',43.35,-5.13],['Covadonga',43.31,-5.05],['Sanabria',42.12,-6.68],['Ponferrada',42.55,-6.6],['Cazorla',37.91,-3.0],['Ronda',36.74,-5.16],['Aracena',37.89,-6.56],['Hervás',40.27,-5.86],['La Vera',40.13,-5.6],['Jerte',40.22,-5.75],['Toledo',39.86,-4.02],['Soria',41.76,-2.47],['Covaleda',41.93,-2.88],['Vinuesa',41.91,-2.76],['Sintra',38.8,-9.39],['Gerês',41.73,-8.16],['Mértola',37.64,-7.66],['Monsanto',40.04,-7.11]]).map(p=>[norm(p[0]),p[1],p[2],p[0]]);const ONE={banco:'banco',mesa:'mesa de merendero',pergola:'pérgola',jardinera:'jardinera',juego:'parque infantil',mueble:'mueble a medida',porche:'porche',caseta:'caseta o refugio',senal:'señal'};
 const qty=(k,n)=>PROD[k].u==='ud'?(n===1?'1 '+(ONE[k]||PROD[k].n.toLowerCase()):`${n} × ${(ONE[k]||PROD[k].n.toLowerCase())}`):`${n} ${PROD[k].u} de ${PROD[k].n.toLowerCase()}`;
 function localPlan(q){
-  const s=q.toLowerCase();const pl=PLACES.find(p=>s.includes(p[0]))||PLACES.find(p=>p[0]==='madrid');
-  const tipo=/ayunt|ayto|municip|pueblo|plaza|colegio|escuela|diputaci|câmara|camara|concelho/.test(s)?'publico':/arquitect|paisaj|estudio|constructor|obra/.test(s)?'profesional':/rural|albergue|hotel|camping|turis/.test(s)?'turismo':'particular';
-  let keys=PK.filter(k=>PROD[k].kw.some(w=>s.includes(w)));keys=keys.slice(0,3);
-  if(!keys.length)return {asignaciones:[],respuesta:/leña|biomasa|pellet|astilla/.test(s)?'La leña y la biomasa no están en el catálogo: trabajamos piezas fabricadas por talleres (mobiliario, pérgolas, tarimas, vallas, estructuras, corcho…). ¿Necesitas alguna de estas?':'Cuéntame qué quieres resolver y dónde, por ejemplo: «sombra para la plaza de mi pueblo en Ávila» o «20 bancos para un parque en Soria».'};
-  const isPT=PT.has(CITY.find(c=>c[0].toLowerCase()===pl[0])?.[0]);const cli={nombre:(tipo==='publico'&&!/colegio/.test(s)?(isPT?'Câmara Municipal de ':'Ayuntamiento de '):'Cliente en ')+pl[0].replace(/^./,c=>c.toUpperCase()),tipo,lat:pl[1],lon:pl[2]};
-  const nums=[...s.matchAll(/(\d+)\s*(m²|m2|m\b|metros|[a-záéíóú]+)/g)];
+  const s=' '+norm(q)+' ';const found=PLACES.filter(p=>s.includes(p[0])).sort((a,b)=>b[0].length-a[0].length)[0];const pl=found||PLACES.find(p=>p[0]==='madrid');
+  const tipo=/ayunt|ayto|municip|pueblo|plaza|colegio|escuela|diputaci|camara|concelho|junta|parque natural|parque publico/.test(s)?'publico':/arquitect|paisaj|estudio|constructor|obra|promotor|interiorist|ingenier/.test(s)?'profesional':/rural|albergue|hotel|camping|turis|glamping|bodega|restaurante/.test(s)?'turismo':'particular';
+  const STEM=/acustic|termic|tobogan|ninos|ninas|senal|interior|estructura/;const kwHit=w=>{w=w.trim();const e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z])'+e+(STEM.test(w)?'':'(s|es)?(?![a-z])')).test(s)};let keys=PK.filter(k=>PROD[k].kw.some(kwHit));if(keys.includes('caseta')&&/lenero|leñero/.test(s))keys=keys.filter(k=>k!=='caseta'||true);keys=keys.slice(0,3);
+  if(!keys.length&&/madera|monte|pino|roble|castan|haya|pieza|hacer|fabric|necesito|quiero|busco/.test(s)&&!/lena |biomasa|pellet|astilla/.test(s))keys=['mueble'];
+  if(!keys.length)return {asignaciones:[],respuesta:/lena |biomasa|pellet|astilla/.test(s)?'La leña y la biomasa no están en el catálogo: trabajamos piezas fabricadas por talleres (mobiliario, pérgolas, tarimas, vallas, estructuras, corcho…). ¿Necesitas alguna de estas?':'Cuéntame qué quieres resolver y dónde, por ejemplo: «sombra para la plaza de mi pueblo en Ávila» o «20 bancos para un parque en Soria».'};
+  const isPT=pl[2]<-6.2&&pl[1]<42.15&&pl[1]>36.9&&!(pl[2]>-7.3&&pl[1]>40.5&&pl[1]<41.9&&!/braganca|guarda|vila real/.test(pl[0]))||/lisbo|porto|oporto|alentejo|douro|sintra|geres|mertola|monsanto|braga|viana|braganca|vila real|viseu|aveiro|coimbra|guarda|leiria|castelo branco|santarem|evora|beja|faro/.test(pl[0]);const cli={nombre:(tipo==='publico'&&!/colegio/.test(s)?(isPT?'Câmara Municipal de ':'Ayuntamiento de '):'Cliente en ')+pl[3],tipo,lat:pl[1],lon:pl[2]};
+  const nums=[...s.replace(/(\d)\.(\d{3})/g,'$1$2').matchAll(/(\d+)\s*(m²|m2|m3|m\b|metros|[a-z]+)/g)];
   const asig=[];let desc=[],vol=0;
-  keys.forEach(k=>{const P=PROD[k];const hit=nums.find(n=>P.kw.some(w=>n[2].startsWith(w.slice(0,4)))||(P.u!=='ud'&&/m/.test(n[2])));let n=hit?+hit[1]:({tarima:40,valla:80,pasarela:40,fachada:60,estructura:6,banco:10,mesa:6,jardinera:12,senal:8}[k]||1);
-    const t=near(TALL,cli,x=>x.hace.includes(k)&&!asig.some(a=>a.t===x))[0]||near(TALL,cli)[0];asig.push({taller_id:t.id,tarea:qty(k,n),importe:P.p*n});desc.push(qty(k,n));vol+=P.m3*n});
-  const SPX=[[/corcho|alcornoque|sobreiro/,/alcornoque|sobreiro/],[/castañ|castanh/,/castañ|castanh/],[/roble|carvalh/,/roble|carvalh/],[/haya/,/haya/],[/eucalipt/,/eucalipt/],[/pino|pinh/,/pino|pinh/]];
+  const ctry=isPT?'Portugal':'España';const nearT=(f)=>TALL.filter(f).map(t=>[t,km(t,cli)*(t.pais===ctry?1:1.6)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  keys.forEach(k=>{const P=PROD[k];const word=k==='mueble'?(P.kw.find(kwHit)||''):'';const hit=nums.find(n=>P.kw.some(w=>n[2].startsWith(w.slice(0,4)))||(P.u!=='ud'&&/m/.test(n[2])));let n=hit?+hit[1]:({tarima:40,valla:80,pasarela:40,fachada:60,estructura:6,banco:10,mesa:6,jardinera:12,senal:8}[k]||1);
+    const lab=word&&!/mueble|interior/.test(word)?(n===1?`1 ${word} a medida`:`${n} × ${word.replace(/s$/,'')} a medida`):qty(k,n);const cand=nearT(x=>x.hace.includes(k)&&!asig.some(a=>a.t===x));const tot=P.p*n;
+    if(tot>30000&&cand.length>1){const n1=Math.ceil(n/2);asig.push({taller_id:cand[0].id,tarea:lab+' (1.ª mitad)',importe:P.p*n1});asig.push({taller_id:cand[1].id,tarea:lab+' (2.ª mitad)',importe:P.p*(n-n1)})}
+    else{const t=cand[0]||nearT(()=>true)[0];asig.push({taller_id:t.id,tarea:lab,importe:tot})}
+    desc.push(lab);vol+=P.m3*n});
+  const SPX=[[/corcho|alcornoque|sobreiro/,/alcornoque|sobreiro/],[/castan/,/castañ|castanh/],[/roble|carvalh/,/roble|carvalh/],[/haya/,/haya/],[/eucalipt/,/eucalipt/],[/pino|pinh/,/pino|pinh/]];
   const want=(SPX.find(x=>x[0].test(s))||(keys.includes('corcho')?SPX[0]:null));
   const t0=TALL.find(t=>t.id===asig[0].taller_id);
   const ase=want?near(ASERR,t0,a=>a.esp.some(e=>want[1].test(e)))[0]:near(ASERR,t0)[0];
-  return {cliente:cli,pieza:desc.join(' + '),asignaciones:asig,aserradero_id:ase&&ase.id,monte_id:ase&&('M'+ase.id.slice(1)),plazo_dias:asig.length>1?35:21,volumen_m3:vol,respuesta:`Propuesta: ${desc.join(', ')}. Lo fabrican ${[...new Set(asig.map(a=>TALL.find(t=>t.id===a.taller_id).n))].join(' y ')}, los talleres certificados más cercanos que hacen cada pieza.`};
+  return {cliente:cli,pieza:desc.join(' + '),asignaciones:asig,aserradero_id:ase&&ase.id,monte_id:ase&&('M'+ase.id.slice(1)),plazo_dias:asig.length>1?35:21,volumen_m3:vol,respuesta:`Propuesta: ${desc.join(', ')}. Lo fabrican ${[...new Set(asig.map(a=>TALL.find(t=>t.id===a.taller_id).n))].join(' y ')}, los talleres certificados más cercanos que hacen cada pieza, con madera de ${MONTES.find(m=>m.id===('M'+ase.id.slice(1))).n}.${found?'':' No he reconocido el lugar, así que lo he calculado para Madrid: dime tu municipio y lo recalculo.'} Cada pieza llevará el QR con la historia de su monte: por qué se cortó y cómo eso lo mantiene vivo. Te mandamos el presupuesto en 48 horas.`};
 }
 
 const CATALOG=JSON.stringify({productos:Object.fromEntries(PK.map(k=>[k,{nombre:PROD[k].n,unidad:PROD[k].u,precio_eur:PROD[k].p,m3_por_unidad:PROD[k].m3}])),talleres:TALL.map(t=>({id:t.id,lugar:t.lugar,pais:t.pais,lat:+t.lat.toFixed(2),lon:+t.lon.toFixed(2),hace:t.hace,cap:t.cap})),aserraderos:ASERR.map(a=>({id:a.id,lat:+a.lat.toFixed(2),lon:+a.lon.toFixed(2),especies:a.esp})),montes:MONTES.map(m=>({id:m.id,n:m.n,pais:m.pais,lat:m.lat,lon:m.lon,especies:m.esp}))});
 const RULES=`Eres el asistente de Toca Monte, un marketplace que resuelve necesidades con productos de madera local certificada PEFC en España y Portugal y reparte cada pedido entre talleres cercanos (preferentemente del mismo país que el cliente). El usuario puede pedir un producto o describir un problema (sombra, un parque infantil, una terraza, un sendero...): propone la mejor solución en madera con los productos del catálogo (puede combinar varios), con cantidades razonables.
 Reglas: para cada producto elige el taller que lo fabrique más cercano al cliente; si la cantidad es grande, repártela entre 2 talleres. Elige el aserradero con la especie adecuada cerca de los talleres y el monte PEFC de esa especie más cercano al aserradero. Importe = precio × cantidad. tipo de cliente: publico (ayuntamientos, câmaras municipais, colegios públicos y sus obras), profesional (arquitectos, paisajistas, constructoras), turismo (casas rurales, albergues, hoteles rurales), particular. Da lat/lon reales del lugar del cliente en España o Portugal. Responde siempre en español.
-Responde SOLO con un JSON así: {"respuesta":"2-3 frases en español: la solución propuesta y por qué, y cómo se reparte","cliente":{"nombre":"","tipo":"publico|profesional|turismo|particular","lat":0,"lon":0},"pieza":"resumen corto de la solución con cantidades","asignaciones":[{"taller_id":"T1","tarea":"qué fabrica y cuánto","importe":0}],"aserradero_id":"A1","monte_id":"M1","volumen_m3":0,"plazo_dias":0}
+En "respuesta" incluye una frase sobre cómo este pedido ayuda a que el monte de origen siga gestionado (el problema de fondo es que la sociedad cree que cortar es destruir el monte, cuando el problema real es el abandono). En "respuesta" no menciones precios, importes ni comisiones: el cliente recibe el presupuesto cerrado después. Responde SOLO con un JSON así: {"respuesta":"2-3 frases en español: la solución propuesta y por qué, y cómo se reparte","cliente":{"nombre":"","tipo":"publico|profesional|turismo|particular","lat":0,"lon":0},"pieza":"resumen corto de la solución con cantidades","asignaciones":[{"taller_id":"T1","tarea":"qué fabrica y cuánto","importe":0}],"aserradero_id":"A1","monte_id":"M1","volumen_m3":0,"plazo_dias":0}
 Si no es una necesidad que se resuelva con madera, devuelve "asignaciones":[] y explica en "respuesta" qué tipo de cosas puede pedir.
 CATÁLOGO: ${CATALOG}`;
 
@@ -628,7 +688,7 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.prevent
 const PRE=['Necesito dar sombra a la plaza del pueblo en Ávila','Casa rural en Candeleda: terraza de 40 m² con pérgola','La câmara municipal de Évora quiere un parque infantil','Arquitecto en Porto: 200 m² de revestimiento de corcho'];
 $('chips').innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}">${esc(p)}</button>`).join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(PRE[+b.dataset.i])});
-$('solg').innerHTML=SOL.map((s,i)=>`<button class="solc" data-i="${i}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[s[2]]||''}</svg><b>${esc(s[0])}</b><span>${esc(s[1])}</span><em>Desde ${eur(PROD[s[2]].p)}/${PROD[s[2]].u} · Pedir</em></button>`).join('');
+$('solg').innerHTML=SOL.map((s,i)=>`<button class="solc" data-i="${i}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[s[2]]||''}</svg><b>${esc(s[0])}</b><span>${esc(s[1])}</span><em>Pedir presupuesto →</em></button>`).join('');
 $('solg').addEventListener('click',e=>{const b=e.target.closest('.solc');if(!b)return;$('plataforma').scrollIntoView({behavior:'smooth'});ask(SOL[+b.dataset.i][3])});
 
 function tab(w){const a=w==='A';$('tabA').setAttribute('aria-selected',a);$('tabE').setAttribute('aria-selected',!a);$('paneA').hidden=!a;$('paneE').hidden=a}
@@ -641,7 +701,7 @@ $('prod').onchange=e=>{prodF=e.target.value;drawMap();flist()};
 $('find').oninput=e=>{query=e.target.value.trim().toLowerCase();drawMap();flist()};
 
 $('heroqr').innerHTML=qrSvg('Toca Monte · ficha del monte · ejemplo');
-stats();flist();buildBase();legend();
+stats();flist();buildBase();legend();window.addEventListener('hashchange',()=>{stats();if(current&&!selected)renderOrder(current)});
 build(localPlan('El ayuntamiento de Segovia quiere 12 bancos de pino para un parque'));
 say('Ejemplo: el ayuntamiento de Segovia pide 12 bancos. Prueba con un pedido o con un problema.','bot');
 (async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){}$('mode').textContent=sample?'· IA activa':'· modo demo'})();
